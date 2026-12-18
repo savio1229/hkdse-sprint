@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5efe1">
+<title>HKDSE 12篇範文衝刺平台</title>
+<style>
+:root{
+  --bg:#f5efe1;--bg2:#ede4cf;--card:#fcf9f1;--card2:#f7f1e3;
+  --ink:#2a2420;--ink2:#54493f;--muted:#8a7d6e;--line:#e1d5bd;
+  --red:#b5382a;--red-ink:#9c2e22;--red-soft:#f6e1d9;
+  --green:#2d7650;--green-soft:#e1efe4;--amber:#9a6210;--amber-soft:#f7ead0;
+  --blue:#2f5677;--blue-soft:#e3ebf2;
+  --shadow:0 1px 2px rgba(70,45,20,.06),0 6px 18px rgba(70,45,20,.07);
+  --serif:"Noto Serif TC","Source Han Serif TC","Source Han Serif HK","Songti TC","PMingLiU","MingLiU",serif;
+  --sans:"Noto Sans TC","Source Han Sans TC","PingFang TC","PingFang HK","Microsoft JhengHei","Heiti TC",sans-serif;
+  --r:14px;--top:58px;
+}
+[data-theme="dark"]{
+  --bg:#191714;--bg2:#211e1a;--card:#24211c;--card2:#2b2721;
+  --ink:#ece4d4;--ink2:#cbc1af;--muted:#9a8f7e;--line:#3b352c;
+  --red:#e3735d;--red-ink:#f08e79;--red-soft:#3b2420;
+  --green:#6cc093;--green-soft:#1d3227;--amber:#e3ac4f;--amber-soft:#382d1a;
+  --blue:#8fb6d8;--blue-soft:#1e2a35;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 64px)}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;
+  background-image:radial-gradient(circle at 12% 8%,rgba(181,56,42,.04),transparent 40%),radial-gradient(circle at 90% 85%,rgba(120,90,40,.05),transparent 45%);
+  background-attachment:fixed}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--red)}
+mark{background:rgba(229,170,60,.38);color:inherit;border-radius:3px;padding:0 1px}
+.serif{font-family:var(--serif)}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:40;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 14px;
+  padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));
+  background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.seal{width:36px;height:36px;flex:none;border-radius:7px;background:var(--red);color:#fff8ee;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.05;text-align:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.brand b{font-family:var(--serif);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.spacer{flex:1}
+.icon-btn{min-width:44px;height:44px;border:1px solid transparent;background:transparent;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;color:var(--ink2)}
+.icon-btn:hover{background:var(--card2);border-color:var(--line)}
+.icon-btn svg{width:21px;height:21px}
+.icon-btn .lbl{font-size:14px}
+#menuBtn{display:none}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:calc(100vh - var(--top))}
+#sidebar{position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:14px 10px 40px;background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+#main{padding:22px clamp(14px,3.2vw,40px) 80px;max-width:1080px;width:100%;margin:0 auto}
+.side-home{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:10px;border:0;background:transparent;text-align:left;font-weight:600}
+.side-home:hover,.side-item:hover{background:var(--card2)}
+.side-home.active{background:var(--red-soft);color:var(--red-ink)}
+.side-group{margin:16px 6px 6px;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.side-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;background:transparent;border-radius:10px;text-align:left}
+.side-item .no{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.side-item .nm{flex:1;min-width:0;font-family:var(--serif);font-size:15px;line-height:1.35}
+.side-item .nm small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.side-item.ready .no{background:var(--red);border-color:var(--red);color:#fff}
+.side-item.pending .nm{color:var(--muted)}
+.side-item.active{background:var(--red-soft)}
+.side-item.active .nm{color:var(--red-ink);font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.s0{background:var(--line)}.dot.s1{background:var(--amber)}.dot.s2{background:var(--green)}
+#scrim{position:fixed;inset:0;background:rgba(20,14,8,.42);z-index:44;opacity:0;pointer-events:none;transition:opacity .2s}
+body.drawer-open #scrim{opacity:1;pointer-events:auto}
+
+@media (max-width:1023px){
+  .layout{grid-template-columns:1fr}
+  #menuBtn{display:inline-flex}
+  #sidebar{position:fixed;left:0;top:0;height:100%;width:min(86vw,320px);z-index:45;background:var(--bg);transform:translateX(-105%);transition:transform .25s ease;box-shadow:var(--shadow);padding-top:18px}
+  body.drawer-open #sidebar{transform:none}
+}
+@media (max-width:560px){
+  .brand small{display:none}
+  .icon-btn .lbl{display:none}
+  body{font-size:15.5px}
+}
+
+/* ===== Generic ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:18px 20px}
+@media (max-width:560px){.pad{padding:15px 14px}}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:var(--card2);white-space:nowrap}
+.tag.red{background:var(--red);border-color:var(--red);color:#fff8f0}
+.tag.redsoft{background:var(--red-soft);border-color:transparent;color:var(--red-ink)}
+.tag.green{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.tag.amber{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+.btn{min-height:44px;padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:var(--ink);transition:transform .05s,background .15s}
+.btn:hover{background:var(--card2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff8f0}
+.btn.primary:hover{background:var(--red-ink)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.35;margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.hr{height:1px;background:var(--line);margin:16px 0}
+.kv b{color:var(--red-ink)}
+.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,30%{box-shadow:0 0 0 3px var(--amber);background:var(--amber-soft)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* ===== Home ===== */
+.hero{position:relative;overflow:hidden;padding:26px 24px}
+.hero:before{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--red-soft),transparent 70%);opacity:.9}
+.hero h1{font-size:clamp(24px,4.2vw,34px);position:relative}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{margin:6px 0 0;color:var(--ink2);position:relative}
+.search-fake{margin-top:18px;display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--muted);text-align:left;position:relative}
+.search-fake svg{width:20px;height:20px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;position:relative}
+.stat{padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-size:22px;color:var(--red-ink);line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.home-group{margin:28px 0 10px;display:flex;align-items:baseline;gap:10px}
+.home-group h2{font-size:19px}
+.home-group h2:before{content:"";display:inline-block;width:4px;height:17px;background:var(--red);border-radius:2px;margin-right:9px;vertical-align:-2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:8px;padding:16px;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);min-height:132px;transition:transform .15s,border-color .15s}
+.tcard:hover{transform:translateY(-2px);border-color:var(--red)}
+.tcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tcard .num{font-size:12px;color:var(--muted)}
+.tcard h3{font-size:19px}
+.tcard .au{font-size:13px;color:var(--muted)}
+.tcard.pending{background:transparent;box-shadow:none;border-style:dashed}
+.tcard.pending h3{color:var(--muted)}
+.tcard.pending:hover{transform:none;border-color:var(--line)}
+.pbar{height:6px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber));border-radius:9px}
+.prog-line{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+.tip{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--amber-soft);color:var(--ink2);font-size:14px;margin-top:14px}
+.tip b{color:var(--amber)}
+
+/* ===== Text page ===== */
+.crumb{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);padding:6px 0;font-size:14px;min-height:40px}
+.crumb:hover{color:var(--red)}
+.thead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:2px 0 14px}
+.thead h1{font-size:clamp(26px,5vw,38px);letter-spacing:.02em}
+.thead .au{color:var(--ink2);font-family:var(--serif)}
+.tabs{position:sticky;top:var(--top);z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;margin:0 0 18px;border-radius:14px;background:var(--bg2);background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
+.tab{min-height:46px;border:0;border-radius:10px;background:transparent;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;line-height:1.2;padding:4px 6px}
+.tab .ti{font-family:var(--serif);font-size:13px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line)}
+.tab.active{background:var(--card);color:var(--red-ink);box-shadow:var(--shadow)}
+.tab.active .ti{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:420px){.tab{font-size:13.5px;flex-direction:column;gap:2px}.tab .ti{display:none}}
+
+/* Original text */
+.reader-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.switch{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--ink2)}
+.switch .knob{width:34px;height:20px;border-radius:20px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.switch .knob:after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch.on{color:var(--red-ink);border-color:var(--red)}
+.switch.on .knob{background:var(--red)}
+.switch.on .knob:after{transform:translateX(14px)}
+.poem{padding:24px clamp(16px,4vw,40px);background:var(--card);background-image:linear-gradient(transparent 0,transparent calc(100% - 1px),rgba(140,110,60,.06) 100%);border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow);position:relative}
+.poem-title{text-align:center;margin-bottom:6px}
+.poem-title h2{font-size:24px;letter-spacing:.06em}
+.poem-title div{color:var(--muted);font-family:var(--serif);font-size:14px}
+.stanza-lbl{display:inline-block;margin:16px 0 6px;font-size:12px;padding:3px 10px;border-radius:6px;background:var(--red-soft);color:var(--red-ink);font-weight:700;letter-spacing:.1em}
+.line{padding:8px 0;border-bottom:1px dashed var(--line)}
+.line:last-child{border-bottom:0}
+.line .yw{font-family:var(--serif);font-size:clamp(19px,2.6vw,23px);letter-spacing:.06em;line-height:2}
+.line .tr{display:none;margin-top:4px;padding:8px 12px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:15px;color:var(--ink2)}
+.show-tr .line .tr{display:block}
+.term{cursor:pointer;border-radius:4px;transition:background .15s}
+.mark-terms .term{border-bottom:2px dotted var(--red);color:var(--red-ink)}
+.term:hover,.term.on{background:var(--red-soft)}
+.vnote{margin-top:14px;font-size:13px;color:var(--muted)}
+.pop{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14.5px;line-height:1.7}
+.pop b{font-family:var(--serif);font-size:17px;color:#ffd7c9;display:block;margin-bottom:2px}
+[data-theme="dark"] .pop b{color:var(--red)}
+.pop .x{position:absolute;right:6px;top:4px;border:0;background:transparent;color:inherit;opacity:.6;font-size:18px;width:32px;height:32px}
+
+/* Accordion */
+.acc{margin-top:12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 18px;min-height:56px;font-family:var(--serif);font-weight:700;font-size:17px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary .ic{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--red-soft);color:var(--red-ink);font-size:14px}
+.acc>summary .chev{margin-left:auto;transition:transform .2s;color:var(--muted)}
+.acc[open]>summary .chev{transform:rotate(180deg)}
+.acc[open]>summary{border-bottom:1px solid var(--line);background:var(--card2)}
+.acc-body{padding:16px 20px 20px}
+@media (max-width:560px){.acc-body{padding:14px}}
+.acc-body h4{font-size:16px;margin:16px 0 8px;color:var(--red-ink)}
+.acc-body h4:first-child{margin-top:0}
+.acc-body ul{margin:6px 0;padding-left:1.3em}
+.acc-body li{margin:4px 0}
+.acc-body p{margin:6px 0}
+.keybox{padding:14px 16px;border-radius:12px;background:var(--green-soft);border-left:4px solid var(--green);margin:8px 0}
+.keybox .h{font-weight:700;color:var(--green);margin-bottom:4px}
+.warnbox{padding:12px 14px;border-radius:12px;background:var(--amber-soft);border-left:4px solid var(--amber);margin:10px 0}
+.warnbox .h{font-weight:700;color:var(--amber);margin-bottom:4px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cols2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:760px){.cols3,.cols2{grid-template-columns:1fr}}
+.mini{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
+.mini .h{font-weight:700;font-family:var(--serif);margin-bottom:4px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0}
+.flow .arr{display:grid;place-items:center;color:var(--red);font-size:22px}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);height:22px}}
+.timeline{padding:10px 14px;border:1px dashed var(--red);border-radius:12px;font-size:14px;text-align:center;color:var(--ink2);margin:8px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-weight:600}
+.chip.red{background:var(--red-soft);color:var(--red-ink)}
+.fw-lbl{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--blue-soft);color:var(--blue);margin-right:6px}
+
+/* Responsive table */
+.tbl-wrap{margin:10px 0;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+table.rt{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
+table.rt th{background:var(--ink);color:var(--bg);text-align:left;font-weight:600;padding:9px 12px;font-size:13.5px}
+table.rt td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.rt tr:nth-child(even) td{background:var(--card2)}
+table.rt td:first-child{font-weight:700}
+@media (max-width:700px){
+  table.rt thead{display:none}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt tr{border-top:1px solid var(--line);padding:6px 0}
+  table.rt tr:first-child{border-top:0}
+  table.rt td{border:0;padding:5px 14px}
+  table.rt td:before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:600}
+  table.rt td:first-child{color:var(--red-ink);font-family:var(--serif);font-size:16px}
+}
+
+/* ===== MC ===== */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.seg button{min-height:40px;border:0;background:transparent;border-radius:9px;padding:6px 14px;font-weight:600;color:var(--ink2);font-size:14.5px}
+.seg button.on{background:var(--card);color:var(--red-ink);box-shadow:var(--shadow)}
+.scoreboard{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:16px 20px;margin-bottom:14px}
+.scoreboard .big{font-family:var(--serif);font-size:34px;color:var(--red);font-weight:700;line-height:1}
+.scoreboard .big small{font-size:16px;color:var(--muted)}
+.scoreboard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.q{margin-bottom:14px;padding:18px 20px;scroll-margin-top:calc(var(--top) + 76px)}
+@media (max-width:560px){.q{padding:15px 14px}}
+.q-h{display:flex;gap:10px;align-items:flex-start}
+.q-no{flex:none;font-size:13px;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--ink);color:var(--bg);margin-top:3px;white-space:nowrap}
+.q-t{flex:1;font-weight:600;font-size:16px}
+.q-t .tag{margin-left:6px;vertical-align:2px}
+.stems{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:15px}
+.stems div{margin:3px 0}
+.stems b{color:var(--red-ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opts.long{grid-template-columns:1fr}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:48px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:15px;line-height:1.6;transition:border-color .12s,background .12s}
+.opt .L{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13.5px;border:1.5px solid var(--line);background:var(--card2)}
+.opt:hover:not([disabled]){border-color:var(--red)}
+.opt.sel{border-color:var(--red);background:var(--red-soft)}
+.opt.sel .L{background:var(--red);border-color:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ok .L{background:var(--green);border-color:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--red-soft);text-decoration:line-through;text-decoration-color:rgba(181,56,42,.5)}
+.opt.bad .L{background:var(--red);border-color:var(--red);color:#fff}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;margin-top:12px}
+.verdict.ok{background:var(--green-soft);color:var(--green)}
+.verdict.bad{background:var(--red-soft);color:var(--red-ink)}
+.verdict.none{background:var(--bg2);color:var(--muted)}
+.explain{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14.5px}
+.explain .why{margin-bottom:8px}
+.explain .why b{color:var(--green)}
+.explain ul{margin:0;padding-left:0;list-style:none}
+.explain li{margin:6px 0;padding-left:30px;position:relative}
+.explain li .L{position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--red-soft);color:var(--red-ink)}
+.explain li.right .L{background:var(--green-soft);color:var(--green)}
+.stickybar{position:sticky;bottom:10px;z-index:15;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;margin-top:6px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 26px rgba(0,0,0,.25)}
+.stickybar .btn.primary{margin-left:auto}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.qnav button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.qnav button.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.qnav button.ok{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.qnav button.bad{background:var(--red-soft);border-color:var(--red);color:var(--red-ink)}
+.qnav button.ans{background:var(--bg2)}
+.single-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+
+/* ===== QA ===== */
+.qa-hint{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-size:14px;font-weight:600;margin-bottom:14px}
+.qa-hint svg{flex:none;width:20px;height:20px}
+.qa{margin-bottom:16px;padding:18px 20px;scroll-margin-top:calc(var(--top) + 76px)}
+@media (max-width:560px){.qa{padding:15px 14px}}
+.qa-intro{margin:10px 0 0;color:var(--ink2)}
+.part{margin-top:14px}
+.part-q{font-size:15.5px;margin-bottom:6px}
+.part-q .pm{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.part-q u{text-decoration:none;border-bottom:2px solid var(--ink);font-weight:700}
+.quote{display:block;margin:6px 0;padding:8px 12px;border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 8px 8px 0;font-family:var(--serif)}
+textarea.ans{width:100%;min-height:72px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);line-height:1.9;resize:vertical;font-size:16px;
+  background-image:repeating-linear-gradient(transparent,transparent calc(1.9em - 1px),rgba(140,110,60,.14) calc(1.9em - 1px),rgba(140,110,60,.14) 1.9em);background-attachment:local;background-position:0 12px}
+textarea.ans:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.charc{font-size:12px;color:var(--muted);text-align:right;margin-top:2px}
+.qa-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media (max-width:560px){.qa-acts .btn{flex:1 1 100%}}
+.qa-status{margin-top:8px;font-size:13px;color:var(--muted)}
+.marking{margin-top:14px;border-top:2px solid var(--red);padding-top:14px}
+.marking h4{font-size:16px;color:var(--red-ink);margin:14px 0 8px}
+.marking h4:first-child{margin-top:0}
+.refans{padding:12px 16px;border-radius:12px;background:var(--green-soft);border-left:4px solid var(--green)}
+.refans .rh{font-weight:700;margin-top:8px}
+.refans .rh:first-child{margin-top:0}
+.refans p{margin:4px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);margin-bottom:8px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.check.on{border-color:var(--green);background:var(--green-soft)}
+.check .cp{font-weight:600}
+.check .ce{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.check .ce .ev{font-family:var(--serif);color:var(--blue)}
+.check .cm{flex:none;font-weight:700;color:var(--red-ink);font-size:14px;white-space:nowrap}
+.selfscore{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-top:12px}
+.selfscore input{width:84px;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;font-weight:700;text-align:center}
+.band{display:grid;gap:6px}
+.band div{padding:8px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:14px}
+.band b{color:var(--red-ink)}
+.summary-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.summary-row .stat{flex:1 1 150px}
+
+/* ===== Modal / toast ===== */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(20,14,8,.5);display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px 12px}
+.modal-box{width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--bg);border-radius:16px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.modal-head input{flex:1;min-height:46px;border:0;background:transparent;font-size:17px;outline:none}
+.modal-body{overflow-y:auto;padding:8px 10px 14px}
+.sr{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px;min-height:44px}
+.sr:hover,.sr:focus{background:var(--card2);outline:none}
+.sr .st{display:flex;gap:8px;align-items:center;font-weight:600;flex-wrap:wrap}
+.sr .sb{font-size:13.5px;color:var(--ink2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-empty{padding:30px 10px;text-align:center;color:var(--muted)}
+.sr-hint{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+.sr-hint button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:14.5px;font-weight:600;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.copy-ta{width:100%;min-height:50vh;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13.5px;line-height:1.6}
+.footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.footer button{border:0;background:transparent;color:var(--muted);text-decoration:underline;padding:4px 0;font-size:12.5px}
+.empty{padding:40px 20px;text-align:center}
+.empty .big{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+/* ===== AI 設定與即時批改 ===== */
+.ai-form{display:grid;gap:12px;padding:6px 4px}
+.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:5px;color:var(--ink2)}
+.inp-row{display:flex;gap:8px;align-items:center}
+.inp{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.inp:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.ai-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ai-msg{padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.6}
+.ai-msg.ok{background:var(--green-soft);color:var(--green)}
+.ai-msg.err{background:var(--red-soft);color:var(--red-ink)}
+.ai-msg.info{background:var(--blue-soft);color:var(--blue)}
+.ai-help{margin-top:8px}
+.ai-help ol{margin:6px 0;padding-left:1.3em}
+.ai-help li{margin:5px 0}
+.ai-help code{background:var(--bg2);padding:1px 6px;border-radius:5px;font-size:13px}
+.ai-box{margin-top:12px}
+.ai-res{border-radius:12px;border:1.5px solid var(--line);background:var(--card2);overflow:hidden}
+.ai-res-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13.5px}
+.ai-badge.g-top{background:var(--green-soft);color:var(--green)}
+.ai-badge.g-mid{background:var(--amber-soft);color:var(--amber)}
+.ai-badge.g-low{background:var(--red-soft);color:var(--red-ink)}
+.ai-res-body{padding:14px 16px;font-size:14.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.ai-hl-ok{color:var(--green);font-weight:700}
+.ai-hl-mid{color:var(--amber);font-weight:700}
+.ai-hl-bad{color:var(--red-ink);font-weight:700}
+.ai-hl-kw{background:var(--amber-soft);color:var(--amber);padding:0 4px;border-radius:4px;font-weight:700}
+.ai-loading{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-weight:600;font-size:14.5px}
+.spin{width:18px;height:18px;border:2.5px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media print{.topbar,#sidebar,.tabs,.stickybar,.qa-acts{display:none!important}.layout{display:block}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="開啟篇章目錄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="#/" aria-label="返回總覽"><span class="seal">衝<br>刺</span><span><b>HKDSE 12篇範文衝刺平台</b><small>中國語文科・指定文言經典精讀</small></span></a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="searchBtn" aria-label="跨篇搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">搜尋</span></button>
+  <button class="icon-btn" id="aiSetBtn" aria-label="AI 設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><circle cx="19" cy="19" r="2"/></svg><span class="lbl">AI 設定</span></button>
+  <button class="icon-btn" id="themeBtn" aria-label="切換淺色／深色模式"><svg id="themeIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg><span class="lbl" id="themeLbl">深色</span></button>
+</header>
+<div class="layout">
+  <aside id="sidebar" aria-label="篇章目錄"></aside>
+  <main id="main"></main>
+</div>
+<div id="scrim"></div>
+<div id="pop" class="pop" hidden></div>
+
+<div id="searchModal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-label="跨篇關鍵字搜尋">
+    <div class="modal-head">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜尋字詞、修辭、主旨、跨篇比較……" autocomplete="off">
+      <button class="icon-btn" id="searchClose" aria-label="關閉">✕</button>
+    </div>
+    <div class="modal-body" id="searchResults"></div>
+  </div>
+</div>
+
+<div id="copyModal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-label="手動複製 Prompt">
+    <div class="modal-head"><b style="flex:1">瀏覽器限制自動複製，請手動複製以下內容</b><button class="icon-btn" id="copyClose" aria-label="關閉">✕</button></div>
+    <div class="modal-body"><p class="small muted" style="margin:4px 2px 8px">已自動全選：電腦按 Ctrl/⌘ + C；手機長按文字選「複製」。</p><textarea class="copy-ta" id="copyTa" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" id="copyRetry">再試複製</button><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">前往 Gemini 網頁版批改 ↗</a></div></div>
+  </div>
+</div>
+
+<div id="aiModal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-label="OpenRouter AI 設定">
+    <div class="modal-head"><b style="flex:1">🤖 AI 即時批改設定（OpenRouter・香港直連）</b><button class="icon-btn" id="aiClose" aria-label="關閉">✕</button></div>
+    <div class="modal-body">
+      <div class="ai-form">
+        <div class="field">
+          <label for="aiKeyInput">OpenRouter API Key</label>
+          <div class="inp-row">
+            <input class="inp" id="aiKeyInput" type="password" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false">
+            <button class="btn sm" type="button" id="aiKeyToggle" style="flex:none">顯示</button>
+          </div>
+        </div>
+        <div class="field">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">
+            <label for="aiModelSelect" style="margin:0">選擇 AI 模型（預設推薦免費模型）</label>
+            <button class="btn sm ghost" type="button" id="aiRefreshModels" style="min-height:30px;padding:2px 8px;font-size:12.5px">🔄 更新最新免費模型</button>
+          </div>
+          <select class="inp" id="aiModelSelect">
+            <option value="openrouter/free">openrouter/free（自動配對可用免費模型，最穩定）</option>
+            <option value="z-ai/glm-5.3:free">z-ai/glm-5.3:free（免費・中文及古文理解強）</option>
+            <option value="google/gemma-4-31b-it:free">google/gemma-4-31b-it:free（免費・綜合表現穩定）</option>
+            <option value="nvidia/nemotron-3-ultra-550b-a55b:free">nvidia/nemotron-3-ultra-550b-a55b:free（免費・深度推理）</option>
+            <option value="__custom__">自訂其他 OpenRouter 模型 ID…</option>
+          </select>
+        </div>
+        <div class="field" id="aiCustomWrap" hidden>
+          <label for="aiCustomModel">自訂模型 ID（可填入最新 :free 模型）</label>
+          <input class="inp" id="aiCustomModel" type="text" placeholder="例如：google/gemma-3-27b-it:free" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="ai-acts">
+          <button class="btn primary" type="button" id="aiSaveBtn">💾 儲存設定</button>
+          <button class="btn" type="button" id="aiTestBtn">🔌 測試連線</button>
+          <button class="btn ghost" type="button" id="aiClearBtn">清除已儲存 Key</button>
+        </div>
+        <div id="aiTestStatus" hidden></div>
+        <details class="acc ai-help">
+          <summary><span class="ic">問</span>香港如何免費取得 OpenRouter API Key？<span class="chev">▾</span></summary>
+          <div class="acc-body">
+            <ol>
+              <li>前往 <a href="https://openrouter.ai" target="_blank" rel="noopener">https://openrouter.ai</a> 註冊／以 Google 帳戶登入（免綁信用卡）。</li>
+              <li>前往 Keys 頁面 <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">https://openrouter.ai/keys</a> 按「Create Key」建立金鑰。</li>
+              <li>複製以 <code>sk-or-</code> 開頭的金鑰，貼上到上方輸入框並按「儲存設定」。</li>
+              <li>提醒：「API Key 僅儲存在你的瀏覽器內，切勿截圖或分享給他人；若遇免費模型額度暫滿，可切換另一個 <code>:free</code> 模型，或改用『一鍵複製 AI 批改 Prompt』備用。」</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">請啟用 JavaScript 以使用本平台。</p></noscript>
+
+<script>
+"use strict";
+/* =====================================================================
+   工具函式
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const strip = h => String(h || "").replace(/<u>/g, "〔").replace(/<\/u>/g, "〕").replace(/<br\s*\/?>/g, "\n").replace(/<\/(p|div|li|tr|h4)>/g, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+/** 響應式表格：手機版自動轉為卡片 */
+function tbl(heads, rows) {
+  return `<div class="tbl-wrap"><table class="rt"><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-label="${esc(strip(heads[i]))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const chips = (arr, cls = "") => `<div class="chips">${arr.map(a => `<span class="chip ${cls}">${a}</span>`).join("")}</div>`;
+
+/* =====================================================================
+   篇章目錄（詩三首、詞三首分拆，共 16 項）
+   status: ready = 已匯入；pdf = 已有 PDF 待匯入；plan = 籌備中
+   ===================================================================== */
+const TEXTS = [
+  { id: "lunyu", group: "先秦諸子", title: "論仁、論孝、論君子", author: "《論語》", status: "pdf" },
+  { id: "yuwo", group: "先秦諸子", title: "魚我所欲也", author: "《孟子》", status: "pdf" },
+  { id: "xiaoyao", group: "先秦諸子", title: "逍遙遊（節錄）", author: "《莊子》", status: "pdf" },
+  { id: "quanxue", group: "先秦諸子", title: "勸學（節錄）", author: "《荀子》", status: "pdf" },
+  { id: "lianpo", group: "史傳・奏表", title: "廉頗藺相如列傳（節錄）", author: "西漢・司馬遷", status: "plan" },
+  { id: "chushi", group: "史傳・奏表", title: "出師表", author: "三國蜀・諸葛亮", status: "plan" },
+  { id: "shanju", group: "唐詩三首", title: "山居秋暝", author: "唐・王維", status: "plan" },
+  { id: "yuexia", group: "唐詩三首", title: "月下獨酌（其一）", author: "唐・李白", status: "plan" },
+  { id: "denglou", group: "唐詩三首", title: "登樓", author: "唐・杜甫", status: "plan" },
+  { id: "shishuo", group: "唐宋古文", title: "師說", author: "唐・韓愈", status: "plan" },
+  { id: "xishan", group: "唐宋古文", title: "始得西山宴遊記", author: "唐・柳宗元", status: "plan" },
+  { id: "yueyang", group: "唐宋古文", title: "岳陽樓記", author: "北宋・范仲淹", status: "plan" },
+  { id: "liuguo", group: "唐宋古文", title: "六國論", author: "北宋・蘇洵", status: "plan" },
+  { id: "niannu", group: "宋詞三首", title: "念奴嬌・赤壁懷古", author: "北宋・蘇軾", status: "plan" },
+  { id: "ssm", group: "宋詞三首", title: "聲聲慢・秋情", author: "南宋・李清照", status: "ready" },
+  { id: "qingyu", group: "宋詞三首", title: "青玉案・元夕", author: "南宋・辛棄疾", status: "pdf" }
+];
+
+/* =====================================================================
+   篇章內容資料（往後每匯入一篇，只需在 DATA 加入同結構物件，並把 TEXTS 的 status 改為 "ready"）
+   ===================================================================== */
+const DATA = {};
+
+DATA.ssm = {
+  title: "聲聲慢・秋情", author: "李清照", dynasty: "南宋", genre: "宋詞・長調（慢詞）",
+  tags: ["婉約詞宗", "入聲險韻", "七組疊字", "借景抒情"],
+  source: "DSE_中文_聲聲慢_精讀筆記.pdf",
+  /* ---------- 原文：逐句語譯＋重點字詞 ---------- */
+  stanzas: [
+    { label: "上片", lines: [
+      { t: "尋尋覓覓，冷冷清清，悽悽慘慘戚戚。",
+        tr: "若有所失地到處尋找着甚麼，找到的卻只有四周一片冷清，使內心不由自主湧起陣陣悽涼、慘淡與悲戚。",
+        n: [["尋尋覓覓", "若有所失地四處尋找（追尋昔日幸福、亡夫與精神寄託）。"],
+            ["冷冷清清", "尋覓落空後，四周環境與內心一片淒冷寂寥。"],
+            ["悽悽慘慘戚戚", "悲哀、淒涼、憂愁的樣子（戚戚：憂愁貌）。連用七組十四字疊字，層層遞進。"]] },
+      { t: "乍煖還寒時候，最難將息。",
+        tr: "在這剛暖又冷、忽冷忽熱的深秋時節，最難調養身體、安心休息。",
+        n: [["乍煖還寒", "剛剛還很暖和，很快又變冷，指深秋氣溫（或一日之內）冷暖變化無常。煖：同「暖」；還：又（粵音 [waan4]）。"],
+            ["將息", "宋代口語，指調養身體、休息。"]] },
+      { t: "三杯兩盞淡酒，怎敵他，晚來風急！",
+        tr: "喝下幾杯淡薄的酒，怎能抵擋得住傍晚（或清晨）吹來的急勁寒風！",
+        n: [["三杯兩盞", "以盛酒器皿借代極少份量的酒（約數）。"],
+            ["淡酒", "酒味淡薄（實亦因愁太重而覺酒淡，無力消愁）。"],
+            ["敵", "抵擋、抵禦。"],
+            ["他", "語氣助詞（無實義，宋代口語襯字）。⚠ 切勿誤解為亡夫或他人。"],
+            ["晚來", "傍晚時分（別本作「曉來」，指清晨；見「必考亮點速記」版本辨析）。"]] },
+      { t: "雁過也，正傷心，卻是舊時相識。",
+        tr: "天際一行大雁飛過，正令我傷心欲絕，定睛一看，那竟然是昔日在北方故鄉早已相識的老朋友。",
+        n: [["雁過也", "大雁（北雁南飛過冬）掠過長空。"],
+            ["卻", "竟然、原來（轉折副詞）。"],
+            ["舊時相識", "昔日熟悉的老朋友（指大雁來自北方故鄉，且昔年曾為詞人夫婦傳遞書信）。"]] }
+    ] },
+    { label: "下片", lines: [
+      { t: "滿地黃花堆積，憔悴損，如今有誰堪摘？",
+        tr: "滿地堆積着枯萎凋殘的黃菊花，早已憔悴凋零到極點，如今還有誰能（與我一同）採摘賞玩呢？",
+        n: [["黃花", "借代菊花。"],
+            ["堆積", "花瓣枯萎凋落積聚滿地（另一說指菊花盛開繁密如堆）。"],
+            ["憔悴損", "凋謝枯萎至極（同時雙關詞人容顏憔悴）。損：極、甚（宋代口語程度副詞）。"],
+            ["堪", "可以、能夠（一說指無人值得／相伴採摘）。"]] },
+      { t: "守着窗兒，獨自怎生得黑！",
+        tr: "孤零零一個人呆守在窗邊，漫長的白晝叫我怎樣才能熬到天黑啊！",
+        n: [["守着窗兒", "孤單地呆守在窗邊。「着」亦作「著」；「兒」為詞尾，增口語親切哀婉感。"],
+            ["怎生", "宋代口語，解作「怎麼、怎樣」。"],
+            ["得黑", "熬到天黑。"]] },
+      { t: "梧桐更兼細雨，到黃昏、點點滴滴。",
+        tr: "窗外梧桐樹再加上綿綿細雨，到了黃昏時分，雨點依舊點點滴滴地打在葉上響個不停。",
+        n: [["梧桐", "「梧桐細雨」是中國古典詩詞中傳統的離愁悲秋意象組合。"],
+            ["更兼", "再加上（表示淒涼景象層層疊加）。"],
+            ["點點滴滴", "疊字，摹寫細雨打在梧桐闊葉上的連綿聲響與零落水滴情狀。"]] },
+      { t: "這次第，怎一箇愁字了得！",
+        tr: "面對這一連串淒涼苦楚的光景，又豈是一個「愁」字所能概括得盡的呢！",
+        n: [["次第", "宋代口語，指這番光景、一連串情形。"],
+            ["一箇", "一個（「箇」通「個」）。"],
+            ["了得", "濟南章丘方言／宋代口語，指概括得了、說得盡、了結。"]] }
+    ] }
+  ],
+  versionNote: "※ 依香港教育局《指定文言經典學習材料》標準版本收錄（「煖」同「暖」；「晚來」一作「曉來」；「箇」通「個」；「還」粵音 [waan4]；「損」解作「極」）。",
+
+  /* ---------- 摺疊式溫習卡片 ---------- */
+  sections: [
+    { id: "bio", ic: "傳", title: "作者生平與寫作背景", html: `
+<h4>1. 作者生平與前後期詞風轉折</h4>
+<ul>
+<li><b>生卒籍貫：</b>李清照（1084－約 1155），號<b>易安居士</b>，齊州章丘（今山東濟南章丘區）人，宋代最傑出女詞人，與同鄉辛棄疾並稱<b>「濟南二安」</b>。後人輯有《漱玉詞》。</li>
+<li><b>文壇地位：</b>宋代<b>婉約詞派</b>集大成者（宗師），無論小令、長調皆有絕唱，尤長於白描、口語入詞與直抒胸臆。</li>
+<li><b>早年優游（北宋時期）：</b>父李格非為「蘇門後四學士」之一。年十八嫁太學生趙明誠，夫婦於青州築「歸來堂」，賦詩品茶、考訂金石書畫，生活美滿；<b>前期詞風清新明麗、自然真率</b>，多寫少女情懷與閨閣相思（如《醉花陰》「人比黃花瘦」）。</li>
+<li><b>晚年孤苦（南渡以後）：</b>靖康之變（1126－1127）金兵南侵、北宋滅亡，夫婦倉皇南渡，珍藏金石書畫散失殆盡。建炎三年（1129）趙明誠病卒，李清照隻身流落越州、杭州、金華等地（一說曾誤嫁張汝舟，未幾離異），境遇極度孤苦；<b>後期詞風轉為淒苦悲涼、沉痛深厚</b>，境界亦因融合家國之痛而更見開闊。</li>
+</ul>
+<h4>2. 寫作背景與詞體格律</h4>
+<ul>
+<li><b>成篇時間：</b>作於李清照<b>晚年寓居南宋都城臨安（今杭州）</b>時期。此時中原已淪陷於金人，亡國、離鄉、喪夫、文物散佚、年華老去等多重打擊同時襲來。</li>
+<li><b>創作心境：</b>時值深秋，天氣忽暖忽冷，孤居寒舍的詞人面對北雁南飛、殘菊滿地與黃昏梧桐細雨，滿腔無可排遣的亡國之痛、流離之苦與孀居之悲一發不可收拾，遂寫下這首千古悲秋絕唱。</li>
+<li><b>詞牌特色：</b>《聲聲慢》原名《勝勝慢》，分平韻、仄韻兩體，本詞特選<b>入聲仄韻（險韻）</b>，配合大量舌齒音，使原本節奏舒緩的慢詞讀來急促吞咽，聲情並茂。</li>
+</ul>
+${tbl(["體裁", "詞牌／詞題", "類別字數", "押韻（入聲險韻）"], [["宋詞", "詞牌：聲聲慢<br>詞題：秋情", "長調／慢詞（97 字，91 字以上為長調）", "戚、息、急、識、摘、黑、滴、得"]])}` },
+
+    { id: "theme", ic: "旨", title: "核心主旨與多層次「愁」情", html: `
+<div class="keybox"><div class="h">DSE 核心主旨總綱（必背得分公式）</div>
+李清照透過描寫深秋忽冷忽熱的天氣、凜冽晚風、南飛過雁、凋零黃花及黃昏梧桐細雨等<b>蕭索淒清的秋景（借景抒情）</b>，並配合開首七組疊字與結尾反問的<b>直抒胸臆</b>，訴說自己晚年隻身流落南方、飽經憂患、孤苦無依的處境，深刻抒發了<b>亡國之痛（故國之思）、流離之苦、喪夫孀居之悲及年華老去無人憐惜的寂寞</b>，傾吐滿腔沉重至極、非單一「愁」字所能概括的悲苦情懷。</div>
+<div class="cols3">
+<div class="mini"><div class="h">層次一：亡國之痛與流離之苦</div>靖康之難後中原淪陷，詞人從北方流落江南、有家歸不得。「雁過也，正傷心，卻是舊時相識」見北雁能年年南來北往，自己卻漂泊異鄉、歸期渺茫，故國之思深切。</div>
+<div class="mini"><div class="h">層次二：喪夫孀居與孤獨無依</div>昔日與夫君趙明誠唱和賦詩的幸福已成泡影。大雁曾傳錦書如今無人可寄；「守着窗兒，獨自怎生得黑」與「梧桐細雨」盡顯獨守空房、度日如年的孀居悲痛。</div>
+<div class="mini"><div class="h">層次三：年華老去與自傷寂寞</div>「滿地黃花堆積，憔悴損，如今有誰堪摘？」以枯槁殘菊自喻，慨歎自己飽經離亂後容顏衰老憔悴，且知音已逝、再無人相伴採摘賞玩，傷己無人憐惜。</div>
+</div>` },
+
+    { id: "hot", ic: "記", title: "DSE 必考亮點速記：宋代口語 × 雙聲 × 版本辨析", html: `
+<div class="cols2">
+<div class="mini"><div class="h">宋代口語方言</div>將息、怎敵他、憔悴損（「損」＝極）、窗兒、怎生、次第、了得——用語淺白自然，真摯動人。
+<div class="h" style="margin-top:10px">雙聲詞（校本必考）</div><b>悽慘</b>（cai1 caam2）、<b>傷心</b>（soeng1 sam1）、<b>相識</b>（soeng1 sik1）、<b>黃昏</b>（wong4 fan1）、<b>點滴</b>（dim2 dik6），配合全詞 57 字舌齒音，形成低迴哽咽之聲情。</div>
+<div class="mini"><div class="h">「晚來」vs.「曉來」版本辨析</div>教育局標準本採「晚來風急」，指傍晚急風；惟學者唐圭璋等指出下片既言「守着窗兒，獨自怎生得黑！……到黃昏」，上片「晚來」應為「曉來」（清晨飲卯酒）之訛，順應「清晨→白晝→黃昏」時間順序。<b>答題須依試卷所印字眼作答，惟了解此說有助把握時間線。</b></div>
+</div>` },
+
+    { id: "struct", ic: "構", title: "篇章結構與層次分析", html: `
+<p>全詞以「愁」為核心脈絡，結構極為嚴謹：開首以七組疊字提綱挈領定下淒涼基調；繼而由室內而戶外、順應秋日由白晝（清晨）至黃昏的時間推移，層層疊加冷風、淡酒、北雁、殘菊、寒窗與梧桐細雨等蕭索意象；最終以「怎一箇愁字了得！」收束總結，首尾圓合，把悲愁推向極致。</p>
+<div class="flow">
+<div class="mini"><div class="h">上片起首：七組疊字（提綱挈領）</div>① 外在動作「尋尋覓覓」：若有所失、空虛落寞（追尋往昔）<br>② 外在環境「冷冷清清」：尋覓落空、四周淒冷孤寂<br>③ 內心感受「悽悽慘慘戚戚」：由外而內、由弱到強，沉痛悲絕</div>
+<div class="arr">➜</div>
+<div class="mini"><div class="h">上片中後段：氣候酒雁（承上啟下）</div>・乍煖還寒，最難將息：天氣冷暖無常，心緒煩悶難安<br>・三杯兩盞淡酒，怎敵風急：借酒驅寒消愁無效，內心淒寒<br>・雁過也，卻是舊時相識：觸景生情，點破國破喪夫愁源</div>
+<div class="arr">➜</div>
+<div class="mini"><div class="h">下片：庭園秋雨與收結（悲愁頂點）</div>① 滿地黃花，憔悴損，誰堪摘：緣情寫景、以花自況，傷老無伴<br>② 守窗得黑＋黃昏梧桐細雨：度日如年，以動襯靜，雨滴碎心<br>③ 這次第，怎一箇愁字了得：反問直抒，總括全篇，首尾呼應</div>
+</div>
+<div class="timeline">時間與情感雙軸遞進：室內尋覓（清晨／白晝）→ 飲酒看雁（日間）→ 殘菊守窗（午後）→ 梧桐細雨（黃昏入夜） ➜ 愁情步步逼緊</div>
+${tbl(["結構劃分", "詞句範圍", "層次大意", "結構功能與過渡銜接"], [
+  ["上片・層次一", "尋尋覓覓，冷冷清清，悽悽慘慘戚戚。", "連用七組疊字，寫出若有所失、孤寂淒冷以至極度悲痛的心境。", "<b>提綱挈領、統攝全篇</b>：開門見山奠定全詞悲涼沉痛的情感基調。"],
+  ["上片・層次二", "乍煖還寒時候，最難將息。三杯兩盞淡酒，怎敵他，晚來風急！", "寫深秋氣候冷暖無常難以調養，借淡酒禦寒消愁卻不敵寒風之急。", "由抽象心理轉入具體生活感受，以氣候與酒力難敵暗寫內心淒寒。"],
+  ["上片・層次三（過渡句）", "雁過也，正傷心，卻是舊時相識。", "仰見北雁南飛，原是北方舊相識，觸發亡國思鄉與喪夫悲痛。", "<b>承上啟下</b>：總結上片愁情根源（國破南渡、喪夫），並自然過渡至下片自傷身世之慨。"],
+  ["下片・層次一", "滿地黃花堆積，憔悴損，如今有誰堪摘？", "寫庭院滿地殘菊枯萎凋謝、無人採摘，自傷年華老去、無人相伴。", "視線由高空飛雁轉向庭園地上殘菊，以花自喻，由家國之痛轉入紅顏憔悴之悲。"],
+  ["下片・層次二", "守着窗兒，獨自怎生得黑！梧桐更兼細雨，到黃昏、點點滴滴。", "寫孤守寒窗度日如年，熬至黃昏卻又迎來雨打梧桐聲聲入耳。", "緊扣時間推進至黃昏入夜，透過「以動襯靜」將漫長無眠的孤苦逼向極限。"],
+  ["下片・層次三（結穴收束）", "這次第，怎一箇愁字了得！", "以強烈反問總結：這番淒涼光景絕非一個「愁」字所能概括。", "<b>總結全篇、首尾呼應</b>：「這次第」概括前文所有哀景，與開篇「悽悽慘慘戚戚」首尾圓合。"]
+])}` },
+
+    { id: "skill", ic: "法", title: "寫作手法與修辭技巧全拆解", html: tbl(["手法／修辭", "原文例句", "運作分析", "表達效果（DSE 得分要點）"], [
+  ["疊字與層遞", "① 尋尋覓覓，冷冷清清，悽悽慘慘戚戚。<br>② 到黃昏、點點滴滴。", "① 開篇連下十四字七組疊字，按<b>動作（尋覓）→環境（冷清）→內心（悽慘戚戚）</b>三層遞進。<br>② 「點點滴滴」摹寫雨滴連綿不絕地打在梧桐葉上。", "營造迴環往復、如泣如訴的音韻節奏，將抽象愁苦由外而內、由弱到強層層深化，被譽為「千古創格、絕世奇文」。"],
+  ["借景抒情（觸景生情與緣情寫景）", "① 觸景生情：雁過也，正傷心，卻是舊時相識。<br>② 緣情寫景：滿地黃花堆積，憔悴損，如今有誰堪摘？", "① <b>觸景生情</b>：先見北雁南飛客觀景象，觸發亡國南渡與喪夫無信的悲痛。<br>② <b>緣情寫景（融情入景）</b>：心中先懷老邁孤苦之悲，再投射於殘菊之上，令花與人合而為一。", "以<b>「哀景寫哀情（正襯）」</b>，情景高度交融，使無形愁思化為可觸可見的具體秋象，感染力倍增。"],
+  ["直接抒情（直抒胸臆）", "① 冷冷清清，悽悽慘慘戚戚。<br>② 這次第，怎一箇愁字了得！", "開首直接傾瀉孤冷悲戚之情；詞末在層層鋪墊後，直接以反問呼喊出滿腹愁苦無法言盡。", "打破傳統婉約詞過度雕琢的束縛，直率坦誠、痛徹心扉，在結尾迸發震動人心的情感高潮。"],
+  ["反問", "① 怎敵他，晚來風急！<br>② 如今有誰堪摘？<br>③ 獨自怎生得黑！<br>④ 怎一箇愁字了得！", "全詞連用四個強烈反問句（肯定寓於疑問之中），無須回答而答案自明：淡酒絕不能敵風、無人能共摘黃花、白晝難熬、一個愁字絕概括不了。", "大幅加強語氣與情感張力，呈現詞人走投無路、連聲哀歎、無可排遣的鬱結與絕望。"],
+  ["擬人與雙關（以花自況）", "滿地黃花堆積，憔悴損，如今有誰堪摘？", "・<b>擬人</b>：以形容人的「憔悴」寫枯萎的菊花。<br>・<b>雙關</b>：表寫殘菊枯槁堆積、無人採摘；實寫詞人飽經離亂後容顏憔悴老去、無人憐惜。", "達致「人花合一」之妙，亦與早年《醉花陰》「人比黃花瘦」形成今昔對比，深化紅顏不再與孀居孤寂之悲。"],
+  ["借代與雙聲", "・借代：三杯兩盞（少量酒）；黃花（菊花）。<br>・雙聲：悽慘、傷心、相識、黃昏、點滴。", "以酒器代少量薄酒、以顏色代菊花；並密集運用聲母相同的雙聲詞與舌齒音、入聲險韻。", "使語言精練典雅而音律連貫低沉，讀來急促哽咽，強化抑鬱淒怨的聽覺感染力。"],
+  ["多感官描寫與以動襯靜", "觸覺：乍煖還寒、晚來風急<br>視覺：雁過也、滿地黃花堆積<br>聽覺：梧桐更兼細雨，到黃昏、點點滴滴", "調動觸、視、聽三覺立體渲染深秋寒寂；末段於萬籟俱寂的黃昏中，特寫細雨點滴打葉之微響。", "讓讀者身歷其境感受深秋之寒與孤寂；雨滴微響更起<b>「以動襯靜」</b>之效，反襯環境死寂與詞人徹夜難眠之苦。"],
+  ["白描與宋代口語入詞", "將息、怎敵他、憔悴損、守着窗兒、怎生得黑、這次第、了得", "摒棄華麗詞藻與艱深典故，純用日常樸素口語與白描直白勾勒秋景與生活情狀。", "化俗為雅、自然真摯，清代彭孫遹盛讚其「皆用淺俗之語，發清新之思，詞意並工，閨情絕調」。"]
+]) },
+
+    { id: "frame", ic: "答", title: "DSE 常見長問答題型與標準答題框架", html: `
+<div class="warnbox"><div class="h">歷屆 DSE 真題風向標（2022 年卷一甲部第 6 題實例分析）</div>
+<b>真題回顧：</b>(i) 默寫／摘錄詞首三句（「尋尋覓覓，冷冷清清，悽悽慘慘戚戚。」）；(ii) 分析詞首三句的語言與抒情特色；(iii) 說明詞人看到鴻雁（「雁過也，正傷心，卻是舊時相識。」）所勾起的愁緒及原因。<br>
+<b>命題啟示：</b>考評局最常考核<b>「七組疊字的層次遞進與聲韻」</b>、<b>「單一意象（鴻雁／黃花／梧桐細雨）與身世背景的雙重扣連」</b>及<b>「全詞結穴『愁』字與跨篇比較」</b>。考生答意象題時，切忌只寫單一原因（例如寫鴻雁必須兼答「故國之思」與「喪夫之痛」兩點方能穩奪滿分！）。</div>
+<h4>題型一：分析詞首七組疊字的藝術效果（常見配分：4－6 分）</h4>
+<p><span class="fw-lbl">情感層次</span>緊扣<b>「由外而內、層層遞進」</b>：①「尋尋覓覓」寫<b>動作</b>——若有所失，企圖尋回昔日幸福與亡夫卻無果（空虛失落）；②「冷冷清清」寫<b>環境</b>——尋覓落空後只見冷清居所（孤冷寂寞）；③「悽悽慘慘戚戚」寫<b>內心</b>——孤寂盤旋深化，湧起徹骨悲慟（悲痛欲絕）。</p>
+<p><span class="fw-lbl">音韻節奏</span>十四字連用疊字、雙聲（「悽慘」）及舌齒音、入聲仄韻，音調抑揚頓挫，讀來急促哽咽、如泣如訴。</p>
+<p><span class="fw-lbl">篇章結構</span><b>提綱挈領、統攝全篇</b>，開首即定下全詞悲涼沉痛的基調，並與尾句「這次第，怎一箇愁字了得」首尾呼應。</p>
+<div class="small muted">得分關鍵字：</div>${chips(["層遞／由外而內", "動作→環境→內心", "若有所失", "如泣如訴", "提綱挈領", "首尾呼應"])}
+<h4>題型二：剖析「北雁」、「黃花」、「梧桐細雨」等核心意象與「愁」的雙重內涵（常見配分：4－5 分）</h4>
+<p class="small muted">標準答題雙軌框架（切忌漏答其中一層！）</p>
+<p><span class="fw-lbl">鴻雁意象</span>① <b>故國之思</b>：大雁由北方南遷過冬，與詞人國破南渡軌跡相同，惟雁能北歸而詞人歸鄉無期；② <b>喪夫之痛</b>：大雁本為傳書信使（如《一剪梅》「雁字回時」），如今亡夫已逝、音訊斷絕，見「舊時相識」倍添物是人非之傷。</p>
+<p><span class="fw-lbl">黃花意象</span>① <b>以花自況（雙關）</b>：殘菊枯萎堆積滿地，象徵詞人飽經離亂後年華老去、容顏憔悴；② <b>孤苦無伴</b>：「如今有誰堪摘」反問哀歎亡夫已逝，再無知音共賞採摘。</p>
+<p><span class="fw-lbl">梧桐細雨</span>傳統悲秋意象，以黃昏點滴雨聲<b>「以動襯靜」</b>，反襯環境死寂與漫漫長夜無人相伴的無盡孤苦。</p>
+<div class="small muted">得分關鍵字：</div>${chips(["觸景生情", "緣情寫景", "亡國流離", "喪夫孀居", "以花自況／人花合一", "以動襯靜"])}` },
+
+    { id: "compare", ic: "比", title: "常見失分陷阱與跨篇比較表", html: `
+<h4>題型三（跨篇比較速覽）：對比《山居秋暝》「描寫秋景手法與主題」及《念奴嬌》「借酒消愁」（常見配分：4－6 分）</h4>
+${tbl(["比較對象", "相同點／比較焦點", "相異點與文本依據（DSE 得分關鍵）"], [
+  ["王維《山居秋暝》（同寫秋景）", "均運用<b>白描</b>、<b>多感官描寫</b>及<b>以動襯靜</b>（《山》竹喧蓮動襯空山之幽；《聲》雨打梧桐襯黃昏之寂）。", "<b>氛圍與主題迥異</b>：《山》寫明月清泉、浣女漁舟，氣氛<b>清新恬靜</b>，寄託歸隱山林之怡然自適；《聲》寫急風殘菊、梧桐細雨，氣氛<b>淒涼蕭索</b>，宣洩亡國喪夫之沉痛哀愁。"],
+  ["蘇軾《念奴嬌》（同寫借酒遣懷）", "兩位詞人均於失意憂鬱之際借酒抒懷，惟解愁結果與人生觀截然不同。", "<b>能否解愁</b>：蘇軾參透「人間如夢」，以「一尊還酹江月」寄情自然，<b>豁達超脫、成功排遣</b>；李清照「三杯兩盞淡酒，怎敵他晚來風急」，酒力不敵愁重，<b>無法解愁、深陷悲痛</b>。"],
+  ["辛棄疾《青玉案》（同寫「尋覓」）", "兩詞均寫「尋覓」過程。", "李清照「尋尋覓覓」尋昔日幸福與寄託→<b>落空</b>，只餘悲戚；辛棄疾「眾裏尋他千百度」→「驀然迴首」於燈火闌珊處<b>尋獲「那人」</b>，寄託孤高節操。（詳見第三部分第 5 題）"]
+])}
+<div class="warnbox"><div class="h">⚠ 常見失分陷阱</div>${chips(["忌漏答「亡國」或「喪夫」任一層愁源", "忌把「怎敵他」的「他」誤解為亡夫", "忌混淆「觸景生情」與「緣情寫景」", "忌把「損」解作損壞、「次第」解作次序（望文生義）", "忌把全詞說成「以樂景寫哀情」——實為以哀景寫哀情（正襯）"], "red")}</div>
+<h4>延伸名家賞析亮點（5** 視野）</h4>
+<ul>
+<li><b>宋・張端義《貴耳集》：</b>讚譽李清照開首連下十四疊字如<b>「公孫大娘舞劍手」</b>，後疊又下「點點滴滴」與前呼應，俱無斧鑿痕；更稱「守着窗兒，獨自怎生得黑」的<b>「黑」</b>字奇絕，「不許第二人押」。</li>
+<li><b>清・陳廷焯《雲韶集》與彭孫遹《金粟詞話》：</b>陳氏盛讚本詞下片由黃花、守窗、梧桐細雨層層逼緊至「怎一箇愁字了得」乃<b>「後幅一片神行，愈唱愈妙」</b>；彭氏評其<b>「皆用淺俗之語，發清新之思」</b>，點破化口語入詞的藝術極境。</li>
+</ul>` }
+  ],
+
+  /* ---------- MC（每題 2 分） ---------- */
+  mcIntro: "本部分共 10 題（每題 2 分，共 20 分），全面覆蓋詞體格律、宋代口語詞解、疊字層次、意象象徵、修辭辨析、主旨體會及跨篇比較。建議完成時間：12 分鐘。",
+  mc: [
+    { tag: "文學體制", q: "下列有關李清照及《聲聲慢・秋情》體制與格律的陳述，哪些是正確的？",
+      stems: ["(1) 本詞詞牌為「聲聲慢」（原名《勝勝慢》），詞題為「秋情」。", "(2) 全詞共九十七字，按宋詞字數分類屬於「長調」（慢詞）。", "(3) 全詞押平聲韻，音調舒緩流暢，充分體現慢詞悠揚曼妙的特色。", "(4) 本詞作於宋室南渡之後，屬李清照後期淒苦悲涼詞風的代表作。"],
+      opts: { A: "只有 (1)、(2)", B: "只有 (1)、(2)、(4)", C: "只有 (2)、(3)、(4)", D: "(1)、(2)、(3)、(4)" }, ans: "B",
+      why: "(1) 詞牌《聲聲慢》原名《勝勝慢》，詞題為「秋情」；(2) 全詞 97 字（超過 90 字），屬長調／慢詞；(4) 成篇於宋室南渡後晚年寓居臨安時期，展現後期悲涼詞風，故 (1)(2)(4) 正確。",
+      ex: { A: "遺漏正確陳述 (4)。", C: "遺漏 (1) 且誤納錯誤陳述 (3)——本詞押「戚、息、急、識、摘、黑、滴、得」入聲仄韻（險韻），節奏短促抑塞，並非平聲韻。", D: "誤納錯誤陳述 (3)。" } },
+    { tag: "字詞解釋", q: "試選出下列各句中加粗宋代口語或字詞解釋全部正確的一項：",
+      stems: ["① 最難<b>將息</b>　② 憔悴<b>損</b>　③ 獨自<b>怎生</b>得黑　④ 這<b>次第</b>，怎一箇愁字了得"],
+      opts: { A: "① 即將休息／② 損害、折斷／③ 怎麼生出／④ 順序、次序", B: "① 調養、休息／② 極、甚（程度深）／③ 怎樣、怎麼／④ 光景、一連串情形", C: "① 調養、休息／② 減少、消瘦／③ 怎樣、怎麼／④ 順序、次序", D: "① 即將平息／② 極、甚（程度深）／③ 如何生存／④ 光景、一連串情形" }, ans: "B", long: true,
+      why: "依香港教育局與校本標準注釋：「將息」指調養、休息；「損」為宋代程度副詞，解作「極、甚」；「怎生」解作「怎麼、怎樣」；「次第」指「光景、一連串情形」。",
+      ex: { A: "全屬望文生義——將「將息」誤解為「即將休息」、「損」誤解為「折斷」、「次第」誤解為現代漢語「次序」。", C: "「損」在此處非「減少、消瘦」而是程度副詞「極」；「次第」非「次序」。", D: "「將息」非「即將平息」，「怎生」亦非「如何生存」。" } },
+    { tag: "疊字與結構", q: "關於開篇「尋尋覓覓，冷冷清清，悽悽慘慘戚戚」三句的藝術特色，下列分析哪些正確？",
+      stems: ["(1) 連用七組疊字，按「外在動作→外在環境→內心感受」層層遞進，由淺入深。", "(2) 「尋尋覓覓」寫詞人若有所失，企圖在空寂居所尋回昔日幸福生活與精神寄託。", "(3) 全句多用舌齒音並押入聲韻，營造低迴哽咽、如泣如訴的聲情效果。", "(4) 在結構上起提綱挈領、統攝全篇的作用，奠定全詞悲涼沉痛的基調。"],
+      opts: { A: "只有 (1)、(2)", B: "只有 (1)、(2)、(4)", C: "只有 (2)、(3)、(4)", D: "以上皆是" }, ans: "D",
+      why: "開首七組疊字兼備 (1) 動作→環境→內心之層層遞進、(2)「尋尋覓覓」追尋往日幸福與寄託的空虛感、(3) 舌齒音與入聲韻的低迴聲情，以及 (4) 提綱挈領定調全篇的結構功能，故「以上皆是」正確。",
+      ex: { A: "遺漏音韻聲情 (3) 及結構定調作用 (4)。", B: "遺漏重要聲律特色 (3)。", C: "遺漏最核心的「動作→環境→內心」層遞結構 (1)。" } },
+    { tag: "文意理解", q: "細閱「乍煖還寒時候，最難將息。三杯兩盞淡酒，怎敵他，晚來風急！」數句，下列理解哪一項是<b>錯誤</b>的？",
+      opts: { A: "「乍煖還寒」寫深秋氣溫冷暖無常，從觸覺角度反映詞人身心交瘁、心緒不寧。", B: "「三杯兩盞」運用借代手法，以酒器代指少量薄酒；「淡酒」實亦因愁苦太深而覺酒淡。", C: "「怎敵他」的「他」特指詞人已故的丈夫趙明誠，暗怨亡夫拋下自己獨對寒風。", D: "「怎敵他，晚來風急」表面寫薄酒難以禦寒，深層則寫借酒消愁無效、不敵內心淒寒。" }, ans: "C", long: true, selectWrong: true,
+      why: "本題要求選出<b>錯誤</b>的一項。「怎敵他，晚來風急」的「他」是宋代口語<b>語氣助詞（襯字，無實指）</b>，只作加強語勢之用，絕非指稱亡夫趙明誠（DSE 常見誤讀陷阱），故 C 項錯誤，為本題答案。",
+      ex: { A: "（正確敘述，不選）「乍煖還寒」確為觸覺描寫，映襯詞人身心不寧。", B: "（正確敘述，不選）「三杯兩盞」以酒器借代少量薄酒，且「酒淡」暗襯「愁濃」。", D: "（正確敘述，不選）薄酒既難敵秋風之寒，更難敵內心淒寒，正是借酒消愁愁更愁。" } },
+    { tag: "意象與背景", q: "詞人寫「雁過也，正傷心，卻是舊時相識」，北雁何以觸發詞人深沉的傷心之情？",
+      stems: ["(1) 大雁由北方飛往南方過冬，與詞人國破南渡的漂泊經歷相似，勾起故國之思。", "(2) 北雁尚可年年往返南北，詞人卻因中原淪陷而歸鄉無期，倍添流離之苦。", "(3) 大雁昔日曾為傳書信使，如今亡夫已逝、音訊永隔，見舊相識更添物是人非之痛。", "(4) 詞人怨恨大雁飛掠太快、無情無義，令自己無法托付書信寄給江南親友。"],
+      opts: { A: "只有 (1)、(2)、(3)", B: "只有 (1)、(3)、(4)", C: "只有 (2)、(3)、(4)", D: "(1)、(2)、(3)、(4)" }, ans: "A",
+      why: "大雁由北南飛與詞人國破南渡軌跡吻合 (1)；雁可歸北而己歸鄉無期，倍添流離之痛 (2)；大雁昔為傳書信使，今夫君已逝，見「舊時相識」更見物是人非 (3)，故 (1)(2)(3) 正確。",
+      ex: { B: "遺漏 (2) 並誤納錯誤陳述 (4)——詞人感傷在於北方故土淪陷與亡夫已逝，並非怨恨大雁飛得太快不幫自己寄信給「江南親友」。", C: "遺漏 (1) 並誤納 (4)。", D: "誤納錯誤陳述 (4)。" } },
+    { tag: "修辭辨析", q: "「滿地黃花堆積，憔悴損，如今有誰堪摘？」一句運用了下列哪些修辭手法？",
+      stems: ["(1) 借代　(2) 擬人　(3) 雙關　(4) 反問"],
+      opts: { A: "只有 (1)、(2)", B: "只有 (2)、(3)、(4)", C: "只有 (1)、(3)、(4)", D: "(1)、(2)、(3)、(4)" }, ans: "D",
+      why: "「黃花」借代菊花 (1)；「憔悴」賦予菊花人的神態，屬擬人 (2)；明寫殘菊憔悴、暗喻自身衰老，屬雙關 (3)；「如今有誰堪摘？」以疑問表達無人可共摘的肯定意思，屬反問 (4)，故四項皆正確。",
+      ex: { A: "遺漏最核心的雙關 (3) 與反問 (4)。", B: "遺漏「黃花」借代菊花 (1)。", C: "遺漏以人態「憔悴」寫花的擬人手法 (2)。" } },
+    { tag: "文意與寫作手法", q: "下列對「守着窗兒，獨自怎生得黑！梧桐更兼細雨，到黃昏、點點滴滴。」的分析，哪些正確？",
+      stems: ["(1) 「獨自怎生得黑」寫出詞人孤寂無聊、度日如年，焦急盼望漫長白晝快點過去。", "(2) 「更兼」一詞表示悲涼景象層層疊加，好不容易熬至黃昏卻又迎來秋雨打葉。", "(3) 「點點滴滴」以黃昏萬籟俱寂中的連綿雨聲，運用「以動襯靜」反襯環境死寂與孤苦。", "(4) 詞人藉細雨滋潤梧桐葉的生機，反襯自己對未來生活仍懷有一絲微弱的期盼。"],
+      opts: { A: "只有 (1)、(2)、(3)", B: "只有 (1)、(3)、(4)", C: "只有 (2)、(3)、(4)", D: "(1)、(2)、(3)、(4)" }, ans: "A",
+      why: "「獨自怎生得黑」盡顯獨守寒窗、度日如年 (1)；「更兼」示悲涼疊加 (2)；「點點滴滴」以細微雨聲「以動襯靜」反襯黃昏死寂與徹夜孤苦 (3)，故 (1)(2)(3) 正確。",
+      ex: { B: "遺漏 (2) 並誤選 (4)——梧桐細雨是傳統悲秋哀象，只會令人「點滴碎心」，絕非「滋潤生機」或帶來期盼。", C: "遺漏 (1) 並誤選 (4)。", D: "誤納錯誤陳述 (4)。" } },
+    { tag: "寫作手法綜合", q: "關於《聲聲慢・秋情》的寫作與抒情特色，下列哪一項組合是正確的？",
+      stems: ["(1) 兼採「直接抒情」與「借景抒情（含觸景生情及緣情寫景）」，情景高度交融。", "(2) 大量運用日常宋代口語與白描手法，不事華麗雕琢而情感真摯動人。", "(3) 運用視覺、聽覺及觸覺等多感官描寫，立體呈現深秋寒寂蕭索之景。", "(4) 運用「以樂景寫哀情」的反襯手法，藉繁盛菊花反襯內心悲痛。"],
+      opts: { A: "只有 (1)、(2)", B: "只有 (1)、(2)、(3)", C: "只有 (2)、(3)、(4)", D: "(1)、(2)、(3)、(4)" }, ans: "B",
+      why: "全詞兼採直接抒情與觸景生情／緣情寫景 (1)；善用白描與宋代口語 (2)；調動觸、視、聽三覺渲染深秋淒清 (3)，故 (1)(2)(3) 正確。",
+      ex: { A: "遺漏多感官描寫 (3)。", C: "遺漏 (1) 且誤納 (4)——全詞所寫皆為冷風、南雁、枯菊、黃昏細雨等蕭瑟哀景，屬「以哀景寫哀情（正襯）」，並非「以樂景寫哀情」。", D: "誤納錯誤陳述 (4)。" } },
+    { tag: "主旨與結構", q: "下列哪一項最準確說明結句「這次第，怎一箇愁字了得！」在全詞中的作用與深意？",
+      opts: { A: "暗示詞人經歷一天思索後已經看透世情，認為區區一個「愁」字根本無須放在心上。", B: "以反問直抒胸臆，總括前文種種淒苦光景並與開首呼應，強調亡國喪夫之痛沉重難言，絕非單一「愁」字能概括。", C: "指出詞人的痛苦只源於深秋雨打梧桐的天氣變化，若天氣放晴便可徹底排遣哀愁。", D: "藉疑問語氣向讀者提問「何謂哀愁」，旨在引發對人生哲理的理性思辨而非抒發情感。" }, ans: "B", long: true,
+      why: "尾句以反問直抒胸臆，「這次第」總括前文一連串淒苦光景，既與開首「悽悽慘慘戚戚」首尾圓合，更強調亡國、流離、喪夫、老邁之痛交織難解，絕非一個「愁」字可以概括。",
+      ex: { A: "與詞意完全相反——詞人深陷悲痛無法自拔，並非「看透世情、不放於心」。", C: "把深沉的家國身世之痛片面窄化為「天氣變化」。", D: "尾句為強烈抒情反問，旨在傾瀉無盡哀慟，並非冷靜的「理性哲學思辨」。" } },
+    { tag: "跨篇比較", q: "比較《聲聲慢・秋情》與《念奴嬌・赤壁懷古》及《青玉案・元夕》，下列陳述哪些是正確的？",
+      stems: ["(1) 《聲聲慢》與《念奴嬌》皆有寫酒，但蘇軾藉灑酒祭月得以豁達開解，李清照卻借酒消愁無效。", "(2) 《聲聲慢》與《青玉案》均寫「尋覓」，但李清照尋覓落空只餘悲戚，辛棄疾卻於燈火闌珊處覓得精神寄託。", "(3) 三首宋詞均為長調慢詞，且同樣選用入聲險韻以營造急促悲壯的節奏。", "(4) 《聲聲慢》與《青玉案》均成篇於宋室南渡之後，詞中皆折射出時代動盪對詞人的深刻影響。"],
+      opts: { A: "只有 (1)、(2)", B: "只有 (1)、(2)、(4)", C: "只有 (2)、(3)、(4)", D: "(1)、(2)、(3)、(4)" }, ans: "B",
+      why: "(1) 蘇軾「一尊還酹江月」豁達排遣，李清照「淡酒」不敵風急與愁深；(2) 李清照尋覓無果只餘悲慟，辛棄疾於燈火闌珊處覓得「那人」自況；(4) 李詞與辛詞均作於南宋，折射國破或偏安之痛，故 (1)(2)(4) 正確。",
+      ex: { A: "遺漏正確時代背景比較 (4)。", C: "遺漏 (1) 且誤納 (3)——《青玉案・元夕》僅 67 字，屬中調（非長調），且押一般去上仄韻而非入聲險韻。", D: "誤納錯誤陳述 (3)。" } }
+  ],
+
+  /* ---------- 長短問答 ---------- */
+  qaIntro: "本部分共 5 題（總分 26 分），涵蓋語譯、疊字結構、意象與借景抒情、結穴主旨探究及跨篇比較（對比《青玉案・元夕》及《念奴嬌・赤壁懷古》）。建議完成時間：25 分鐘。",
+  qa: [
+    { no: 1, title: "字詞解釋與句子語譯題", marks: 6, tag: "解釋",
+      intro: "(a) 試解釋以下文句中附有底線的字詞在詞中的意思。（3 分）　(b) 試把指定詞句語譯為通順的語體文（白話文）。（3 分）",
+      parts: [
+        { label: "(a)(i)", q: "乍煖還寒時候，最難<u>將息</u>", marks: 1, rows: 1 },
+        { label: "(a)(ii)", q: "滿地黃花堆積，憔悴<u>損</u>", marks: 1, rows: 1 },
+        { label: "(a)(iii)", q: "這次第，怎一箇愁字<u>了得</u>", marks: 1, rows: 1 },
+        { label: "(b)", q: "試把以下詞句語譯為通順的語體文：<span class=\"quote\">三杯兩盞淡酒，怎敵他，晚來風急！</span>", marks: 3, rows: 3 }
+      ],
+      answer: [
+        { h: "(a) 字詞解釋（3 分，每項 1 分）", p: ["(i) 將息：調養／休息／休養。（1 分）", "(ii) 損：極／甚／非常（表示程度極深）。（1 分）【註：答「損壞／凋零」未區分詞性者 0 分】", "(iii) 了得：概括得了／說得盡／了結。（1 分）"] },
+        { h: "(b) 語譯參考答案（3 分）", p: ["（喝下）幾杯淡薄的酒，怎能抵擋得住傍晚（或清晨）吹來的急勁寒風！"] }
+      ],
+      points: [
+        { p: "(a)(i)「將息」解作調養／休息／休養", e: "最難將息", m: 1, c: "" },
+        { p: "(a)(ii)「損」解作極／甚／非常（表示程度極深）", e: "憔悴損", m: 1, c: "答「損壞／凋零」未區分詞性者 0 分" },
+        { p: "(a)(iii)「了得」解作概括得了／說得盡／了結", e: "怎一箇愁字了得", m: 1, c: "" },
+        { p: "(b) 準確譯出「三杯兩盞淡酒」", e: "三杯兩盞淡酒", m: 1, c: "須譯出「幾杯／少量」及「淡薄的酒」" },
+        { p: "(b) 準確譯出「怎敵他」", e: "怎敵他", m: 1, c: "須譯出反問語氣「怎能抵擋／抗拒」，且不可把「他」誤譯為亡夫或他人" },
+        { p: "(b) 準確譯出「晚來風急」", e: "晚來風急", m: 1, c: "須譯出「傍晚（或清晨）吹來的急勁寒風」" }
+      ],
+      notes: ["批改提醒：若將「怎敵他」的襯字「他」直譯作「抵擋他（某人）」，須扣 0.5－1 分；全句須保留強烈反問語氣。"],
+      bands: [["上品（5－6 分）", "三個字詞解釋全對；語譯準確通順，譯出「少量淡酒」、反問語氣及「傍晚急風」，且沒有誤譯襯字「他」。"],
+              ["中品（3－4 分）", "大致正確，但有一至兩處字詞解釋錯誤，或語譯漏譯個別詞語／欠缺反問語氣。"],
+              ["下品（0－2 分）", "多處望文生義（如「損」解作損壞、「了得」解作了不起），或語譯不通順、誤把「他」譯作亡夫。"]] },
+    { no: 2, title: "疊字特色與篇章結構分析題", marks: 5, tag: "重整・伸展",
+      intro: "《聲聲慢・秋情》開首連用七組疊字「尋尋覓覓，冷冷清清，悽悽慘慘戚戚」，歷來備受推崇。試回答以下問題：",
+      parts: [
+        { label: "(a)", q: "這三句疊字如何由淺入深、層層遞進地展現詞人的情感變化？試分層加以說明。", marks: 3, rows: 6 },
+        { label: "(b)", q: "承上題，這三句在全詞的篇章結構上發揮了甚麼作用？", marks: 2, rows: 4 }
+      ],
+      answer: [
+        { h: "(a) 情感層次遞進（3 分）", p: ["詞首連用七組疊字，按「由外而內、由淺入深」三層推進情感：①「尋尋覓覓」寫詞人的外在動作，刻畫她因國破喪夫而若有所失，企圖四處尋找昔日溫暖與精神寄託的空虛失落（1 分）；②「冷冷清清」寫外在環境，尋覓無獲後環顧四周只餘淒清冷落的居所，內心頓生孤冷寂寞（1 分）；③「悽悽慘慘戚戚」深入內心感受，孤清環境反覆觸痛心靈，令失落轉為悽戚，再化作徹骨沉痛的悲傷（1 分）。"] },
+        { h: "(b) 篇章結構作用（2 分）", p: ["這三句在全詞起提綱挈領、統攝全篇的作用，開門見山定下全詞悲涼沉痛的情感基調（1 分）；並引領下文氣候、淡酒、北雁、殘菊與梧桐細雨的鋪寫，且與結尾「這次第，怎一箇愁字了得」首尾呼應（1 分）。"] }
+      ],
+      points: [
+        { p: "(a) 第一層：「尋尋覓覓」寫外在動作——若有所失，企圖尋回昔日溫暖與精神寄託的空虛失落", e: "尋尋覓覓", m: 1, c: "準確闡述該組疊字對應之狀態與情感" },
+        { p: "(a) 第二層：「冷冷清清」寫外在環境——尋覓無獲，只見淒清冷落居所，頓生孤冷寂寞", e: "冷冷清清", m: 1, c: "準確闡述該組疊字對應之狀態與情感" },
+        { p: "(a) 第三層：「悽悽慘慘戚戚」寫內心感受——失落轉為悽戚，化作徹骨悲痛（情感深化）", e: "悽悽慘慘戚戚", m: 1, c: "須點出由外而內、情感深化" },
+        { p: "(b) 提綱挈領／統攝全篇，定下全詞悲涼沉痛的基調", e: "起首三句", m: 1, c: "點出「提綱挈領／定下悲涼基調」" },
+        { p: "(b) 引出下文鋪寫，並與結句首尾呼應", e: "起首三句 呼應 末句「這次第，怎一箇愁字了得」", m: 1, c: "點出「引出下文／首尾呼應」" }
+      ],
+      notes: [],
+      bands: [["上品（4－5 分）", "三層遞進（動作→環境→內心）逐一扣緊疊字分析並點出情感深化；兼答「定調」及「引出下文／首尾呼應」兩項結構作用。"],
+              ["中品（2.5－3.5 分）", "能答出部分層次，或只答其中一項結構作用；分析較概括，未能清楚顯示遞進關係。"],
+              ["下品（0－2 分）", "只翻譯疊字或籠統說「表達愁苦」，未見層遞意識與結構作用。"]] },
+    { no: 3, title: "意象象徵與借景抒情手法剖析題", marks: 4, tag: "重整・伸展",
+      intro: "",
+      parts: [
+        { label: "(a)", q: "上片「雁過也，正傷心，卻是舊時相識」一句屬「觸景生情」。詞人看見北雁南飛何以倍感傷心？試結合寫作背景說明兩個原因。", marks: 2, rows: 4 },
+        { label: "(b)", q: "下片「滿地黃花堆積，憔悴損，如今有誰堪摘？」如何運用「緣情寫景」與「雙關（以花自況）」抒發詞人內心情感？", marks: 2, rows: 5 }
+      ],
+      answer: [
+        { h: "(a) 見北雁而傷心的兩個原因（2 分）", p: ["① 亡國流離、故國之思：北雁秋天由北方南遷過冬，與詞人因金兵南侵而被迫南渡的軌跡相同；大雁尚可年年北歸，詞人卻流落異鄉、歸鄉無期，見北方「舊時相識」頓生亡國流離之恨（1 分）。", "② 喪夫之痛、物是人非：大雁本是傳遞書信的信使，昔年曾為詞人與丈夫傳書；如今丈夫已病逝、生死永隔，縱見舊相識大雁亦再無人可寄書信，倍添傷痛（1 分）。"] },
+        { h: "(b) 黃花句「緣情寫景」與「雙關（以花自況）」（2 分）", p: ["詞人先懷有年華老去、孤苦無依的悲愁，再將主觀情感投射於庭園中枯萎凋殘的滿地黃菊之上（緣情寫景）（1 分）；「憔悴損」運用雙關以花自況，明寫菊花枯槁堆積、無人採摘，暗指自己飽經離亂後容顏憔悴衰老、亡夫已逝而再無人憐惜相伴賞玩，達致人花合一的效果（1 分）。"] }
+      ],
+      points: [
+        { p: "(a) 故國流離之思：雁由北南飛與詞人南渡軌跡相同，雁能北歸而己歸鄉無期", e: "雁過也，正傷心，卻是舊時相識", m: 1, c: "須結合靖康之變、南渡背景" },
+        { p: "(a) 喪夫音訊斷絕：大雁昔為傳書信使，今丈夫已逝，再無人可寄書信", e: "雁過也，正傷心，卻是舊時相識", m: 1, c: "須扣連「舊時相識」與亡夫" },
+        { p: "(b) 緣情寫景：先懷老去孤苦之悲，再把情感投射於殘菊", e: "滿地黃花堆積，憔悴損，如今有誰堪摘？", m: 1, c: "點明情感投射於花" },
+        { p: "(b) 雙關以花自況：明寫花枯無人摘，暗寫人老憔悴、無人憐惜相伴（人花合一）", e: "滿地黃花堆積，憔悴損，如今有誰堪摘？", m: 1, c: "析明「花枯／人老、無人共摘」雙關含義" }
+      ],
+      notes: [],
+      bands: [["上品（4 分）", "兩個原因（故國之思＋喪夫之痛）俱全且扣緊背景；「緣情寫景」與「雙關以花自況」兩層均析明。"],
+              ["中品（2－3 分）", "漏答其中一個原因，或只說明一種手法；分析未完全扣緊詞句。"],
+              ["下品（0－1 分）", "只複述詞句內容，或理解錯誤（如說詞人怨恨大雁飛得太快）。"]] },
+    { no: 4, title: "結穴手法與「愁」字深意探究題", marks: 5, tag: "伸展・評鑒",
+      intro: "詞人在下片先寫「守着窗兒，獨自怎生得黑！」及「梧桐更兼細雨，到黃昏、點點滴滴」，最後以「這次第，怎一箇愁字了得！」收結。",
+      parts: [
+        { label: "", q: "試分析「梧桐細雨」如何運用「以動襯靜」深化孤寂，並說明作者為何在全詞寫盡哀愁後仍慨歎非一個「愁」字所能「了得」。", marks: 5, rows: 9 }
+      ],
+      answer: [
+        { h: "「梧桐細雨」以動襯靜效果（2 分）", p: ["詞人獨守寒窗、度日如年，好不容易熬至萬籟俱寂的深秋黃昏，卻又迎來綿綿細雨打在闊大梧桐葉上，發出「點點滴滴」的連綿微響（1 分）。作者以這細碎不斷的動態雨聲，以動襯靜，反襯四周環境的極度死寂清冷，並渲染徹夜無眠、雨聲滴碎心靈的孤苦無依（1 分）。"] },
+        { h: "非一個「愁」字所能「了得」的原因（3 分）", p: ["「這次第，怎一箇愁字了得」意指眼前這一連串淒涼光景絕非單一「愁」字所能概括（1 分）。因為詞人前文已交織呈現了尋覓落空、乍煖還寒、薄酒不敵急風、北雁、殘菊、獨守寒窗與黃昏細雨等層層苦況，背後更承載着北宋覆亡（亡國之痛）、流落異鄉（流離之苦）、丈夫早逝（孀居之悲）及年華老去（孤獨無人憐惜）等多重深沉打擊（1.5 分）；其悲痛遠超尋常離愁別緒，沉重複雜得非筆墨與單一「愁」字所能言盡，故以強烈反問收結，深化哀情（0.5 分）。"] }
+      ],
+      points: [
+        { p: "點出細雨打葉之動態聲響（「點點滴滴」）", e: "梧桐更兼細雨，到黃昏、點點滴滴", m: 1, c: "" },
+        { p: "說明以動襯靜：反襯環境死寂，渲染孤獨無眠", e: "梧桐更兼細雨，到黃昏、點點滴滴", m: 1, c: "" },
+        { p: "準確解釋結句：這番光景絕非一個「愁」字所能概括", e: "這次第，怎一箇愁字了得！", m: 1, c: "" },
+        { p: "具體舉出「亡國、流離、喪夫、老去」等層疊愁緒", e: "綜合全詞意象及生平背景", m: 1.5, c: "須扣連前文意象及生平背景" },
+        { p: "指出反問語氣強調愁情無法言盡、深化哀情", e: "怎一箇愁字了得！", m: 0.5, c: "" }
+      ],
+      notes: [],
+      bands: [["上品（4－5 分）", "既析明以動襯靜（雨聲→反襯死寂、無眠孤苦），又能準確解釋結句，並扣連亡國、流離、喪夫、老去多重愁緒及反問作用。"],
+              ["中品（2.5－3.5 分）", "能解釋以動襯靜或結句其中一部分較完整，但愁緒根源只答一兩項，或未說明反問效果。"],
+              ["下品（0－2 分）", "只描述雨景或籠統說「很愁」，未見手法分析，亦未扣連背景。"]] },
+    { no: 5, title: "跨篇比較題（結合《青玉案・元夕》及《念奴嬌・赤壁懷古》）", marks: 6, tag: "重整・評鑒",
+      intro: "",
+      parts: [
+        { label: "(a)", q: "<b>比較《聲聲慢・秋情》與辛棄疾《青玉案・元夕》</b>：兩首宋詞均寫到「尋覓」的過程，試比較兩者在「尋覓對象與結果」及「所寄託的情懷」上有何不同。", marks: 3, rows: 7 },
+        { label: "(b)", q: "<b>比較《聲聲慢・秋情》與蘇軾《念奴嬌・赤壁懷古》</b>：兩位詞人均在詞中寫到借酒遣懷，試比較二人能否真正排遣心中鬱悶，並結合詞句分析其人生心態的差異。", marks: 3, rows: 7 }
+      ],
+      answer: [
+        { h: "(a) 比較《聲聲慢・秋情》與辛棄疾《青玉案・元夕》（3 分）", p: ["・尋覓對象與結果之異：《聲聲慢》中李清照「尋尋覓覓」的對象是昔日美滿幸福生活、亡夫的回憶與心靈慰藉，惟國破家亡，尋覓終究一無所獲、落空，只換來「冷冷清清，悽悽慘慘戚戚」的空虛悲痛；《青玉案》中辛棄疾「眾裏尋他千百度」的對象是遠離浮華的「那人」（象徵高潔志士或理想知己），歷經艱辛後終在「驀然迴首」間於「燈火闌珊處」驚喜尋獲。（1.5 分）", "・所寄情懷之異：李清照藉尋覓落空抒發國破家亡、喪夫孀居、無依無靠的深沉悲苦與絕望哀傷；辛棄疾則藉覓得獨處清冷角落的「那人」自況，既暗諷南宋偏安享樂，亦寄託自己不慕榮利、自甘寂寞、絕不同流合污的孤高節操。（1.5 分）"] },
+        { h: "(b) 比較《聲聲慢・秋情》與蘇軾《念奴嬌・赤壁懷古》（3 分）", p: ["・能否真正排遣鬱悶：蘇軾能成功開解鬱悶，他雖因被貶黃州、年華老去功業未成而「早生華髮」，但最後體悟千古英雄終被江浪淘盡、「人間如夢」，遂「一尊還酹江月」，灑酒祭奠永恆江月，寄情自然而得以釋懷；李清照則未能解愁，她喝下「三杯兩盞淡酒」欲驅寒消愁，卻「怎敵他，晚來風急」，酒力薄弱既敵不過凜冽寒風，更化不開亡國喪夫之沉重哀痛，借酒消愁愁更愁。（1.5 分）", "・人生心態之異：蘇軾面對人生挫折能自我開解、看淡個人升沉得失，展現豁達樂觀、曠達超脫的人生態度；李清照則深陷家國破亡與孤獨無依的絕境之中，末句「怎一箇愁字了得」流露出悲涼無助、哀痛難遣的沉鬱心態。（1.5 分）"] }
+      ],
+      points: [
+        { p: "(a) 尋覓對象與結果：對比李「尋昔日溫暖與寄託→落空」與辛「尋理想知己／『那人』→驀然尋獲」", e: "《聲》尋尋覓覓，冷冷清清；《青》眾裏尋他千百度；驀然迴首，那人卻在、燈火闌珊處", m: 1.5, c: "" },
+        { p: "(a) 所寄情懷：對比李「亡國喪夫之深沉哀傷」與辛「自甘寂寞、孤高不群、暗諷朝政」", e: "《聲》悽悽慘慘戚戚、怎一箇愁字了得；《青》「那人」遠離繁華獨處闌珊處", m: 1.5, c: "" },
+        { p: "(b) 借酒解愁結果：明確指出「蘇軾能解愁、李清照不能解愁」並闡釋原因", e: "《念》人間如夢，一尊還酹江月；《聲》三杯兩盞淡酒，怎敵他，晚來風急", m: 1.5, c: "" },
+        { p: "(b) 人生心態：對比蘇軾「豁達樂觀、自我開解」與李清照「悲苦無助、愁緒難遣」", e: "《念》灑酒祭江月寄情自然；《聲》守着窗兒、怎一箇愁字了得", m: 1.5, c: "" }
+      ],
+      notes: [],
+      bands: [["上品（5－6 分）", "能準確扣緊兩篇詞句依據，且「比較意識鮮明（有對照點評、非各自割裂概述）」。"],
+              ["中品（3－4 分）", "僅分別概述兩篇內容而欠缺對比。"],
+              ["下品（1－2 分）", "漏答其中一篇或理解錯誤。"]], bandsOfficial: true }
+  ]
+};
+
+/* =====================================================================
+   本機進度（localStorage）
+   ===================================================================== */
+const STORE_KEY = "hkdse_sprint_progress_v1";
+let P = {};
+try { P = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { P = {}; }
+let storageOK = true;
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(P)); } catch (e) { if (storageOK) { storageOK = false; toast("⚠ 瀏覽器不允許儲存（可能是私密模式），進度只會暫存至關閉頁面"); } } }
+function prog(id) { P[id] = P[id] || {}; const p = P[id]; p.mc = p.mc || {}; p.qa = p.qa || {}; return p; }
+function qaRec(id, no) { const p = prog(id); p.qa[no] = p.qa[no] || { ans: {}, checks: [], score: null }; return p.qa[no]; }
+const today = () => { const d = new Date(); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+
+function summary(id) {
+  const t = DATA[id]; const p = P[id] || {}; if (!t) return null;
+  const mc = p.mc || {}; const qa = p.qa || {};
+  const mcTotal = t.mc.length * 2; const qaTotal = t.qa.reduce((s, q) => s + q.marks, 0);
+  let answered = 0, scored = 0, self = 0;
+  t.qa.forEach(q => { const r = qa[q.no]; if (!r) return; if (Object.values(r.ans || {}).some(v => v && v.trim())) answered++; if (r.score != null && r.score !== "") { scored++; self += Number(r.score); } });
+  const done = (p.reviewed ? 1 : 0) + (mc.best != null ? 1 : 0) + scored / t.qa.length;
+  const pct = Math.round(done / 3 * 100);
+  const status = pct >= 100 ? 2 : (pct > 0 || answered ? 1 : 0);
+  return { mcBest: mc.best, mcTotal, qaTotal, answered, scored, self, nQA: t.qa.length, pct, status };
+}
+
+/* =====================================================================
+   主題切換
+   ===================================================================== */
+const ICON_MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const ICON_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+function applyTheme(th) {
+  document.documentElement.setAttribute("data-theme", th);
+  $("#themeIc").innerHTML = th === "dark" ? ICON_SUN : ICON_MOON;
+  $("#themeLbl").textContent = th === "dark" ? "淺色" : "深色";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th === "dark" ? "#191714" : "#f5efe1";
+}
+let theme = (P._theme) || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+applyTheme(theme);
+$("#themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; P._theme = theme; save(); applyTheme(theme); };
+
+/* =====================================================================
+   Toast / 彈出解釋
+   ===================================================================== */
+let toastT;
+function toast(msg, ms = 2600) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ms); }
+const pop = $("#pop"); let popFor = null;
+function showPop(el, term, text) {
+  $$(".term.on").forEach(x => x.classList.remove("on"));
+  el.classList.add("on"); popFor = el;
+  pop.innerHTML = `<button class="x" aria-label="關閉">×</button><b>${esc(term)}</b>${esc(text)}`;
+  pop.hidden = false;
+  const r = el.getBoundingClientRect(); const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = Math.min(Math.max(12, r.left + r.width / 2 - pw / 2), innerWidth - pw - 12);
+  let top = r.bottom + 10; if (top + ph > innerHeight - 10) top = Math.max(10, r.top - ph - 10);
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+}
+function hidePop() { pop.hidden = true; if (popFor) popFor.classList.remove("on"); popFor = null; }
+document.addEventListener("click", e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest(".term")) hidePop(); if (e.target.closest(".pop .x")) hidePop(); });
+window.addEventListener("scroll", () => { if (!pop.hidden) hidePop(); }, { passive: true });
+
+/* =====================================================================
+   側邊欄 / 抽屜
+   ===================================================================== */
+const groups = [...new Set(TEXTS.map(t => t.group))];
+function statusTag(t) { return t.status === "ready" ? '<span class="tag red">已匯入</span>' : t.status === "pdf" ? '<span class="tag">待匯入</span>' : '<span class="tag">籌備中</span>'; }
+function renderSidebar(curId) {
+  const sb = $("#sidebar");
+  sb.innerHTML = `<button class="side-home ${curId ? "" : "active"}" data-go="#/">🏠 總覽與學習進度</button>` + groups.map(g => `<div class="side-group">${g}</div>` + TEXTS.filter(t => t.group === g).map(t => {
+    const i = TEXTS.indexOf(t) + 1; const s = t.status === "ready" ? summary(t.id) : null;
+    return `<button class="side-item ${t.status === "ready" ? "ready" : "pending"} ${curId === t.id ? "active" : ""}" data-go="#/t/${t.id}/review"><span class="no">${i}</span><span class="nm">${esc(t.title)}<small>${esc(t.author)}${t.status === "ready" ? "" : t.status === "pdf" ? "・待匯入" : "・籌備中"}</small></span>${s ? `<span class="dot s${s.status}" title="學習狀態"></span>` : ""}</button>`;
+  }).join("")).join("");
+}
+$("#sidebar").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; closeDrawer(); location.hash = b.dataset.go; });
+$("#menuBtn").onclick = () => document.body.classList.add("drawer-open");
+$("#scrim").onclick = closeDrawer;
+function closeDrawer() { document.body.classList.remove("drawer-open"); }
+
+/* =====================================================================
+   路由
+   ===================================================================== */
+let cur = { id: null, tab: null };
+function route() {
+  hidePop();
+  const h = location.hash.replace(/^#/, "");
+  const m = h.match(/^\/t\/([\w-]+)\/?(\w+)?/);
+  if (m && TEXTS.some(t => t.id === m[1])) {
+    const id = m[1], tab = ["review", "mc", "qa"].includes(m[2]) ? m[2] : "review";
+    const changed = cur.id !== id || cur.tab !== tab;
+    cur = { id, tab }; renderSidebar(id); renderText(id, tab);
+    if (changed && !pendingAnchor) window.scrollTo(0, 0);
+  } else { cur = { id: null, tab: null }; renderSidebar(null); renderHome(); window.scrollTo(0, 0); }
+  if (pendingAnchor) { const a = pendingAnchor; pendingAnchor = null; setTimeout(() => goAnchor(a), 60); }
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a && !a.closest("#sidebar")) { e.preventDefault(); location.hash = a.dataset.go; } });
+
+/* =====================================================================
+   總覽頁
+   ===================================================================== */
+function renderHome() {
+  const ready = TEXTS.filter(t => t.status === "ready");
+  let mcB = [], selfS = 0, selfT = 0, comp = 0;
+  ready.forEach(t => { const s = summary(t.id); if (s.mcBest != null) mcB.push(s.mcBest / s.mcTotal); if (s.scored) { selfS += s.self; selfT += DATA[t.id].qa.filter(q => (P[t.id]?.qa?.[q.no]?.score ?? "") !== "").reduce((a, q) => a + q.marks, 0); } if (s.status === 2) comp++; });
+  const mcAvg = mcB.length ? Math.round(mcB.reduce((a, b) => a + b, 0) / mcB.length * 100) + "%" : "—";
+  $("#main").innerHTML = `
+  <section class="card hero">
+    <h1>HKDSE <em>12 篇範文</em>衝刺平台</h1>
+    <p>中六衝刺專用：核心溫習 × MC 互動操練 × 長短問答嚴格分品自評。進度自動儲存於本機，免註冊、免設定。</p>
+    <button class="search-fake" data-open-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>跨篇搜尋：字詞解釋、修辭手法、跨篇比較……</button>
+    <div class="stats">
+      <div class="stat"><b>${ready.length} / ${TEXTS.length}</b><span>已匯入篇章</span></div>
+      <div class="stat"><b>${comp}</b><span>已完成溫習流程</span></div>
+      <div class="stat"><b>${mcAvg}</b><span>MC 最高分平均</span></div>
+      <div class="stat"><b>${selfT ? selfS + " / " + selfT : "—"}</b><span>問答自評累計</span></div>
+    </div>
+    <div class="tip">💡 <span><b>建議流程：</b>先讀「核心溫習」→ 做「MC 操練」→ 作答「長短問答」並按「顯示 Marking 自評」，再可「一鍵複製 AI 批改 Prompt」貼到 Gemini 網頁版獲嚴格分品批改。</span></div>
+  </section>
+  ${groups.map(g => `<div class="home-group"><h2>${g}</h2><span class="small muted">${g === "唐詩三首" || g === "宋詞三首" ? "（逐首獨立成篇）" : ""}</span></div>
+  <div class="grid">${TEXTS.filter(t => t.group === g).map(t => homeCard(t)).join("")}</div>`).join("")}
+  <div class="footer"><span>內容依據工作區《DSE_中文_各篇_精讀筆記》PDF 編製・所有紀錄只儲存在本機瀏覽器</span><button id="resetAll">清除全部學習紀錄</button></div>`;
+  $("#resetAll").onclick = () => { if (confirm("確定清除本機上所有篇章的學習紀錄？此操作無法復原。")) { const th = P._theme, ai = P._ai; P = {}; if (th) P._theme = th; if (ai) P._ai = ai; save(); route(); toast("已清除全部紀錄"); } };
+}
+function homeCard(t) {
+  const i = TEXTS.indexOf(t) + 1;
+  if (t.status !== "ready") return `<div class="tcard pending"><div class="top"><span class="num">第 ${i} 篇</span>${statusTag(t)}</div><h3>${esc(t.title)}</h3><div class="au">${esc(t.author)}</div><div class="small muted" style="margin-top:auto">${t.status === "pdf" ? "已有精讀筆記，待分批匯入" : "籌備中，稍後加入"}</div></div>`;
+  const s = summary(t.id); const st = ["未開始", "溫習中", "已完成"][s.status];
+  return `<button class="tcard" data-go="#/t/${t.id}/review"><div class="top"><span class="num">第 ${i} 篇</span><span class="tag ${s.status === 2 ? "green" : s.status === 1 ? "amber" : ""}">${st}</span></div>
+  <h3>${esc(t.title)}</h3><div class="au">${esc(t.author)}</div>
+  <div style="margin-top:auto;display:grid;gap:6px;width:100%">
+   <div class="pbar"><i style="width:${s.pct}%"></i></div>
+   <div class="prog-line"><span>MC 最高分</span><b>${s.mcBest != null ? s.mcBest + " / " + s.mcTotal : "未作答"}</b></div>
+   <div class="prog-line"><span>問答作答／自評</span><b>${s.answered}/${s.nQA} 題・${s.scored ? s.self + " 分" : "未自評"}</b></div>
+  </div></button>`;
+}
+
+/* =====================================================================
+   篇章頁
+   ===================================================================== */
+function renderText(id, tab) {
+  const meta = TEXTS.find(t => t.id === id); const t = DATA[id];
+  if (!t || meta.status !== "ready") {
+    $("#main").innerHTML = `<button class="crumb" data-go="#/">← 返回總覽</button><div class="card empty"><div class="big">《${esc(meta.title)}》</div><p class="muted">${esc(meta.author)}｜${meta.status === "pdf" ? "已有精讀筆記 PDF，將於下一批次匯入。" : "籌備中，稍後加入。"}</p><button class="btn primary" data-go="#/t/ssm/review">先溫習《聲聲慢・秋情》</button></div>`;
+    return;
+  }
+  const idx = TEXTS.indexOf(meta) + 1;
+  $("#main").innerHTML = `
+  <button class="crumb" data-go="#/">← 返回總覽</button>
+  <div class="thead"><h1>《${esc(t.title)}》</h1><span class="au">〔${esc(t.dynasty)}〕${esc(t.author)}</span>
+    <span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag redsoft">第 ${idx} 篇</span><span class="tag">${esc(t.genre)}</span>${t.tags.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</span></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab ${tab === "review" ? "active" : ""}" data-go="#/t/${id}/review" role="tab"><span class="ti">壹</span>核心溫習</button>
+    <button class="tab ${tab === "mc" ? "active" : ""}" data-go="#/t/${id}/mc" role="tab"><span class="ti">貳</span>MC 操練</button>
+    <button class="tab ${tab === "qa" ? "active" : ""}" data-go="#/t/${id}/qa" role="tab"><span class="ti">參</span>長短問答</button>
+  </nav>
+  <div id="tabBody"></div>
+  <div class="footer"><span>資料來源：${esc(t.source)}</span><button id="resetOne">清除本篇學習紀錄</button></div>`;
+  $("#resetOne").onclick = () => { if (confirm(`確定清除《${t.title}》的 MC、問答作答及自評紀錄？`)) { delete P[id]; delete mcState[id]; save(); route(); toast("已清除本篇紀錄"); } };
+  if (tab === "review") renderReview(id); else if (tab === "mc") renderMC(id); else renderQA(id);
+}
+
+/* ---------- 分頁一：核心溫習 ---------- */
+const view = { tr: false, marks: true };
+function markLine(line) {
+  const text = line.t; const ranges = [];
+  line.n.forEach((n, i) => { let from = 0, pos; while ((pos = text.indexOf(n[0], from)) >= 0) { const e = pos + n[0].length; if (!ranges.some(r => pos < r.e && e > r.s)) { ranges.push({ s: pos, e, i }); break; } from = pos + 1; } });
+  ranges.sort((a, b) => a.s - b.s); let out = "", last = 0;
+  ranges.forEach(r => { out += esc(text.slice(last, r.s)) + `<span class="term" tabindex="0" role="button" data-i="${r.i}">${esc(text.slice(r.s, r.e))}</span>`; last = r.e; });
+  return out + esc(text.slice(last));
+}
+function renderReview(id) {
+  const t = DATA[id]; const p = prog(id); if (!p.reviewed) { p.reviewed = today(); save(); }
+  const body = $("#tabBody");
+  body.innerHTML = `
+  <div class="reader-tools">
+    <button class="switch ${view.tr ? "on" : ""}" id="swTr"><span class="knob"></span>顯示語譯</button>
+    <button class="switch ${view.marks ? "on" : ""}" id="swMk"><span class="knob"></span>標示重點字詞</button>
+    <span class="small muted">👆 點擊紅色虛線字詞即顯示解釋</span>
+  </div>
+  <div class="poem ${view.tr ? "show-tr" : ""} ${view.marks ? "mark-terms" : ""}" id="poem">
+    <div class="poem-title"><h2>${esc(t.title)}</h2><div>〔${esc(t.dynasty)}〕${esc(t.author)}</div></div>
+    ${t.stanzas.map((s, si) => `<div class="stanza-lbl">${esc(s.label)}</div>${s.lines.map((l, li) => `<div class="line" id="line-${si}-${li}" data-s="${si}" data-l="${li}"><div class="yw">${markLine(l)}</div><div class="tr">${esc(l.tr)}</div></div>`).join("")}`).join("")}
+    <div class="vnote">${esc(t.versionNote)}</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 2px;flex-wrap:wrap;gap:8px"><h3 style="font-size:19px">溫習卡片</h3><span><button class="btn sm ghost" id="openAll">全部展開</button><button class="btn sm ghost" id="closeAll">全部收起</button></span></div>
+  ${t.sections.map((s, i) => `<details class="acc" id="sec-${s.id}" ${i === 0 ? "open" : ""}><summary><span class="ic">${s.ic}</span>${s.title}<span class="chev">▾</span></summary><div class="acc-body">${s.html}</div></details>`).join("")}`;
+  $("#swTr").onclick = () => { view.tr = !view.tr; $("#swTr").classList.toggle("on", view.tr); $("#poem").classList.toggle("show-tr", view.tr); };
+  $("#swMk").onclick = () => { view.marks = !view.marks; $("#swMk").classList.toggle("on", view.marks); $("#poem").classList.toggle("mark-terms", view.marks); };
+  $("#openAll").onclick = () => $$(".acc").forEach(d => d.open = true);
+  $("#closeAll").onclick = () => $$(".acc").forEach(d => d.open = false);
+  const openTerm = el => { const ln = el.closest(".line"); const n = t.stanzas[ln.dataset.s].lines[ln.dataset.l].n[el.dataset.i]; showPop(el, n[0], n[1]); };
+  $("#poem").addEventListener("click", e => { const el = e.target.closest(".term"); if (el) { e.stopPropagation(); popFor === el ? hidePop() : openTerm(el); } });
+  $("#poem").addEventListener("keydown", e => { const el = e.target.closest(".term"); if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTerm(el); } });
+}
+
+/* ---------- 分頁二：MC ---------- */
+const mcState = {};
+function MS(id) { return mcState[id] = mcState[id] || { mode: "full", ans: {}, submitted: false, review: null, idx: 0, checked: {} }; }
+function optHTML(q, qi, s, show) {
+  return `<div class="opts ${q.long ? "long" : ""}">${Object.entries(q.opts).map(([k, v]) => {
+    let cls = ""; const chosen = s.ans[qi] === k;
+    if (show) { if (k === q.ans) cls = "ok"; else if (chosen) cls = "bad"; } else if (chosen) cls = "sel";
+    return `<button class="opt ${cls}" data-q="${qi}" data-o="${k}" ${show ? "disabled" : ""}><span class="L">${k}</span><span>${v}</span></button>`;
+  }).join("")}</div>`;
+}
+function explainHTML(q) {
+  return `<div class="explain"><div class="why"><b>✓ 正確答案 ${q.ans}：</b>${q.why}</div><ul>${Object.keys(q.opts).filter(k => k !== q.ans).map(k => `<li><span class="L">${k}</span>${q.selectWrong ? "干擾選項 " + k : "干擾選項 " + k + " 錯誤"}：${q.ex[k] || ""}</li>`).join("")}</ul></div>`;
+}
+function qCard(q, qi, s, show) {
+  const chosen = s.ans[qi]; const ok = chosen === q.ans;
+  const verdict = show ? (chosen ? (ok ? `<span class="verdict ok">✓ 答對（+2 分）</span>` : `<span class="verdict bad">✗ 答錯：你選 ${chosen}，正確答案是 ${q.ans}</span>`) : `<span class="verdict none">未作答：正確答案是 ${q.ans}</span>`) : "";
+  return `<article class="card q" id="mc-${qi}"><div class="q-h"><span class="q-no">第 ${qi + 1} 題</span><div class="q-t">${q.q}<span class="tag">${q.tag}</span></div></div>
+  ${q.stems ? `<div class="stems">${q.stems.map(x => `<div>${x}</div>`).join("")}</div>` : ""}
+  ${optHTML(q, qi, s, show)}${verdict}${show ? explainHTML(q) : ""}</article>`;
+}
+function renderMC(id) {
+  const t = DATA[id]; const s = MS(id); const p = prog(id); const body = $("#tabBody"); const total = t.mc.length * 2;
+  const head = `<div class="bar"><div class="seg" role="group" aria-label="作答模式"><button class="${s.mode === "full" ? "on" : ""}" data-mode="full">全卷模式</button><button class="${s.mode === "single" ? "on" : ""}" data-mode="single">逐題模式</button></div>
+    <span class="small muted">${p.mc.best != null ? `🏆 最高分 ${p.mc.best}/${total}・已作答 ${p.mc.attempts || 0} 次・上次 ${p.mc.date || ""}` : "尚未有紀錄"}</span></div>
+    <p class="small muted" style="margin:-4px 0 14px">${esc(t.mcIntro)}</p>`;
+  let html = head;
+  if (s.mode === "full") {
+    const list = s.review || t.mc.map((_, i) => i);
+    if (s.submitted) {
+      const right = list.filter(i => s.ans[i] === t.mc[i].ans).length;
+      const wrong = list.filter(i => s.ans[i] !== t.mc[i].ans);
+      html += s.review
+        ? `<div class="card scoreboard"><div><div class="small muted">錯題重溫結果</div><div class="big">${right}<small> / ${list.length} 題答對</small></div></div><div class="acts">${wrong.length ? `<button class="btn primary" id="mcRetryWrong">再溫仍錯的 ${wrong.length} 題</button>` : ""}<button class="btn" id="mcRestart">返回全卷・再做一次</button></div></div>`
+        : `<div class="card scoreboard"><div><div class="small muted">本次得分</div><div class="big">${right * 2}<small> / ${total} 分</small></div></div><div><div class="small muted">答對</div><b>${right} / ${list.length} 題</b></div><div><div class="small muted">最高分</div><b>${p.mc.best}/${total}</b></div><div class="acts">${wrong.length ? `<button class="btn primary" id="mcRetryWrong">錯題重溫（${wrong.length} 題）</button>` : `<span class="tag green">全對！</span>`}<button class="btn" id="mcRestart">再做一次</button></div></div>`;
+    } else if (s.review) html += `<div class="card scoreboard"><div><div class="small muted">錯題重溫模式</div><b>只顯示上次答錯的 ${list.length} 題（不影響最高分紀錄）</b></div><div class="acts"><button class="btn" id="mcRestart">返回全卷</button></div></div>`;
+    html += list.map(i => qCard(t.mc[i], i, s, s.submitted)).join("");
+    if (!s.submitted) html += `<div class="stickybar"><span id="mcCount">已答 ${list.filter(i => s.ans[i]).length} / ${list.length} 題</span><button class="btn primary" id="mcSubmit">提交批改</button></div>`;
+  } else {
+    const i = s.idx; const q = t.mc[i]; const show = !!s.checked[i];
+    const allChecked = t.mc.every((_, k) => s.checked[k]);
+    html += `<div class="qnav">${t.mc.map((qq, k) => `<button class="${k === i ? "cur" : ""} ${s.checked[k] ? (s.ans[k] === qq.ans ? "ok" : "bad") : (s.ans[k] ? "ans" : "")}" data-jump="${k}" aria-label="第 ${k + 1} 題">${k + 1}</button>`).join("")}</div>`;
+    if (allChecked) { const right = t.mc.filter((qq, k) => s.ans[k] === qq.ans).length; html += `<div class="card scoreboard"><div><div class="small muted">逐題模式完成</div><div class="big">${right * 2}<small> / ${total} 分</small></div></div><div><div class="small muted">最高分</div><b>${p.mc.best}/${total}</b></div><div class="acts">${right < t.mc.length ? `<button class="btn primary" id="mcRetryWrong">錯題重溫（${t.mc.length - right} 題）</button>` : ""}<button class="btn" id="mcRestart">再做一次</button></div></div>`; }
+    html += qCard(q, i, s, show);
+    html += `<div class="single-acts"><button class="btn" id="mcPrev" ${i === 0 ? "disabled" : ""}>← 上一題</button>${show ? "" : `<button class="btn primary" id="mcCheck" ${s.ans[i] ? "" : "disabled"}>核對答案</button>`}<button class="btn ${show ? "primary" : ""}" id="mcNext" ${i === t.mc.length - 1 ? "disabled" : ""}>下一題 →</button></div>`;
+  }
+  body.innerHTML = html;
+
+  /* 事件 */
+  $$("[data-mode]", body).forEach(b => b.onclick = () => { if (b.dataset.mode === s.mode) return; const has = Object.keys(s.ans).length && !s.submitted; if (has && !confirm("切換模式會清除目前未提交的作答，確定？")) return; mcState[id] = { mode: b.dataset.mode, ans: {}, submitted: false, review: null, idx: 0, checked: {} }; renderMC(id); });
+  body.onclick = e => {
+    const o = e.target.closest(".opt"); if (!o || o.disabled) return;
+    const qi = +o.dataset.q; s.ans[qi] = o.dataset.o;
+    $$(`.opt[data-q="${qi}"]`, body).forEach(x => x.classList.toggle("sel", x === o));
+    if (s.mode === "full") { const list = s.review || t.mc.map((_, k) => k); const c = $("#mcCount"); if (c) c.textContent = `已答 ${list.filter(k => s.ans[k]).length} / ${list.length} 題`; }
+    else { const ck = $("#mcCheck"); if (ck) ck.disabled = false; const nb = $(`.qnav [data-jump="${qi}"]`); if (nb) nb.classList.add("ans"); }
+  };
+  const sub = $("#mcSubmit"); if (sub) sub.onclick = () => {
+    const list = s.review || t.mc.map((_, k) => k); const un = list.filter(k => !s.ans[k]).length;
+    if (un && !confirm(`尚有 ${un} 題未作答，確定提交？`)) return;
+    s.submitted = true;
+    if (!s.review) recordMC(id, t.mc.filter((q, k) => s.ans[k] === q.ans).length * 2, t.mc.map((q, k) => k).filter(k => s.ans[k] !== t.mc[k].ans));
+    renderMC(id); window.scrollTo({ top: $("#tabBody").offsetTop - 130, behavior: "smooth" });
+  };
+  const rw = $("#mcRetryWrong"); if (rw) rw.onclick = () => {
+    const list = s.mode === "single" ? t.mc.map((_, k) => k) : (s.review || t.mc.map((_, k) => k));
+    const wrong = list.filter(k => s.ans[k] !== t.mc[k].ans); const ans = {};
+    mcState[id] = { mode: "full", ans, submitted: false, review: wrong, idx: 0, checked: {} }; renderMC(id); window.scrollTo({ top: $("#tabBody").offsetTop - 130, behavior: "smooth" });
+  };
+  const rs = $("#mcRestart"); if (rs) rs.onclick = () => { mcState[id] = { mode: s.mode, ans: {}, submitted: false, review: null, idx: 0, checked: {} }; renderMC(id); window.scrollTo({ top: $("#tabBody").offsetTop - 130, behavior: "smooth" }); };
+  const ck = $("#mcCheck"); if (ck) ck.onclick = () => { s.checked[s.idx] = true; if (t.mc.every((_, k) => s.checked[k])) recordMC(id, t.mc.filter((q, k) => s.ans[k] === q.ans).length * 2, t.mc.map((q, k) => k).filter(k => s.ans[k] !== t.mc[k].ans)); renderMC(id); };
+  const pv = $("#mcPrev"); if (pv) pv.onclick = () => { s.idx--; renderMC(id); };
+  const nx = $("#mcNext"); if (nx) nx.onclick = () => { s.idx++; renderMC(id); };
+  $$("[data-jump]", body).forEach(b => b.onclick = () => { s.idx = +b.dataset.jump; renderMC(id); });
+}
+function recordMC(id, score, wrong) {
+  const p = prog(id); p.mc.attempts = (p.mc.attempts || 0) + 1; p.mc.last = score; p.mc.lastWrong = wrong; p.mc.date = today();
+  const nb = p.mc.best == null || score > p.mc.best; if (nb) p.mc.best = score; save(); renderSidebar(id);
+  toast(nb ? `🎉 新最高分：${score} 分！已儲存` : `本次 ${score} 分，已儲存紀錄`);
+}
+
+/* ---------- 分頁三：長短問答 ---------- */
+function renderQA(id) {
+  const t = DATA[id]; const body = $("#tabBody"); const s = summary(id);
+  body.innerHTML = `
+  <div class="qa-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg><span>作答後按「🤖 AI 即時分品批改」（需先於右上角設定免費 OpenRouter Key），或按「一鍵複製 AI 批改 Prompt」貼到 Gemini 網頁版批改</span></div>
+  <div class="summary-row"><div class="stat"><b>${s.answered} / ${s.nQA}</b><span>已作答題目</span></div><div class="stat"><b>${s.scored ? s.self : "—"}<small style="font-size:14px;color:var(--muted)"> / ${s.qaTotal}</small></b><span>自評總分（${s.scored}/${s.nQA} 題已自評）</span></div></div>
+  <p class="small muted" style="margin:0 0 14px">${esc(t.qaIntro)}　作答內容會自動儲存。</p>
+  ${t.qa.map(q => qaCard(id, q)).join("")}`;
+  t.qa.forEach(q => bindQA(id, q));
+}
+function qaCard(id, q) {
+  const r = qaRec(id, q.no);
+  return `<article class="card qa" id="qa-${q.no}">
+  <div class="q-h"><span class="q-no">第 ${q.no} 題</span><div class="q-t">${q.title} <span class="tag red">共 ${q.marks} 分</span><span class="tag">${q.tag}</span></div></div>
+  ${q.intro ? `<p class="qa-intro">${q.intro}</p>` : ""}
+  ${q.parts.map((pt, pi) => `<div class="part"><div class="part-q">${pt.label ? `<b>${pt.label}</b> ` : ""}${pt.q} <span class="pm">（${pt.marks} 分）</span></div>
+    <textarea class="ans" data-no="${q.no}" data-p="${pi}" rows="${pt.rows || 3}" placeholder="在此作答……"></textarea><div class="charc" data-cc="${q.no}-${pi}"></div></div>`).join("")}
+  <div class="qa-acts">
+    <button class="btn primary" data-ai="${q.no}">🤖 AI 即時分品批改</button>
+    <button class="btn dark" data-mark="${q.no}">📋 顯示 Marking 自評</button>
+    <button class="btn" data-prompt="${q.no}">✨ 一鍵複製 AI 批改 Prompt</button>
+    <a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">前往 Gemini 網頁版批改 ↗</a>
+  </div>
+  <div class="qa-status" id="qs-${q.no}">${statusLine(r, q)}</div>
+  <div class="ai-box" id="ai-${q.no}">${r.ai ? aiResultHTML(r.ai, q) : ""}</div>
+  <div class="marking" id="mk-${q.no}" hidden></div>
+  </article>`;
+}
+function statusLine(r, q) {
+  const bits = [];
+  if (r.saved) bits.push(`💾 作答已自動儲存（${r.saved}）`);
+  if (r.score != null && r.score !== "") bits.push(`✅ 上次自評：<b>${r.score} / ${q.marks} 分</b>（${r.checkedAt || ""}）`);
+  return bits.join("　") || "尚未作答";
+}
+function markingHTML(id, q) {
+  const r = qaRec(id, q.no); const sum = q.points.reduce((a, pt, i) => a + (r.checks[i] ? pt.m : 0), 0);
+  return `<h4>滿分參考答案</h4><div class="refans">${q.answer.map(a => `<div class="rh">${esc(a.h)}</div>${a.p.map(x => `<p>${esc(x)}</p>`).join("")}`).join("")}</div>
+  <h4>得分點核對清單（Points × Evidence）</h4><p class="small muted" style="margin:-4px 0 8px">逐項對照你的答案，答中的請勾選；勾選會自動儲存。</p>
+  ${q.points.map((pt, i) => `<label class="check ${r.checks[i] ? "on" : ""}"><input type="checkbox" data-ck="${q.no}" data-i="${i}" ${r.checks[i] ? "checked" : ""}><div style="flex:1"><div class="cp">${esc(pt.p)}</div><div class="ce">文本依據：<span class="ev">${esc(pt.e)}</span>${pt.c ? `<br>評分細則：${esc(pt.c)}` : ""}</div></div><span class="cm">${pt.m} 分</span></label>`).join("")}
+  ${q.notes.length ? `<div class="warnbox">${q.notes.map(esc).join("<br>")}</div>` : ""}
+  <h4>分品準則${q.bandsOfficial ? "（DSE 跨篇比較三品評分參考）" : "（按本題評分準則整理）"}</h4>
+  <div class="band">${q.bands.map(b => `<div><b>${esc(b[0])}</b>：${esc(b[1])}</div>`).join("")}</div>
+  <div class="selfscore"><span>勾選合計：<b id="sum-${q.no}">${sum}</b> / ${q.marks} 分</span><button class="btn sm" data-use="${q.no}">採用合計</button>
+    <span style="margin-left:auto">預估得分</span><input type="number" min="0" max="${q.marks}" step="0.5" inputmode="decimal" id="sc-${q.no}" value="${r.score != null ? r.score : ""}" aria-label="預估得分"><span>/ ${q.marks}</span><button class="btn sm primary" data-save="${q.no}">儲存自評</button></div>`;
+}
+function bindQA(id, q) {
+  const r = qaRec(id, q.no); const card = $("#qa-" + q.no);
+  $$("textarea.ans", card).forEach(ta => {
+    const pi = ta.dataset.p; ta.value = r.ans[pi] || ""; const cc = $(`[data-cc="${q.no}-${pi}"]`); const upd = () => cc.textContent = ta.value.length ? `${ta.value.replace(/\s/g, "").length} 字` : "";
+    upd(); let tm;
+    ta.addEventListener("input", () => { upd(); clearTimeout(tm); tm = setTimeout(() => { r.ans[pi] = ta.value; r.saved = today(); save(); $("#qs-" + q.no).innerHTML = statusLine(r, q); }, 450); });
+  });
+  $(`[data-ai="${q.no}"]`, card).onclick = e => runAIGrade(id, q, e.currentTarget);
+  $(`[data-mark="${q.no}"]`, card).onclick = e => {
+    const mk = $("#mk-" + q.no); const open = mk.hidden;
+    if (open) { mk.innerHTML = markingHTML(id, q); bindMarking(id, q); }
+    mk.hidden = !open; e.currentTarget.textContent = open ? "📋 收起 Marking 自評" : "📋 顯示 Marking 自評";
+    if (open) mk.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+  $(`[data-prompt="${q.no}"]`, card).onclick = async () => {
+    $$("textarea.ans", card).forEach(ta => r.ans[ta.dataset.p] = ta.value); save();
+    const empty = q.parts.every((_, i) => !(r.ans[i] || "").trim());
+    if (empty && !confirm("你尚未作答，仍要複製 Prompt 嗎？（AI 將只能提供示範答案）")) return;
+    const txt = buildPrompt(id, q, r); const ok = await copyText(txt);
+    if (ok) toast("✅ 已複製 AI 批改 Prompt！請按「前往 Gemini 網頁版批改」並貼上（Ctrl/⌘ + V）", 4200); else openCopyModal(txt);
+  };
+  bindAIBox(id, q);
+}
+
+/* ---------- OpenRouter AI 設定與即時批改 ---------- */
+const AI_DEFAULTS = { key: "", model: "openrouter/free", customModel: "" };
+const RETIRED_PRESETS = ["deepseek/deepseek-r1:free", "qwen/qwen-2.5-72b-instruct:free", "meta-llama/llama-3.3-70b-instruct:free"];
+let PRESET_MODELS = ["openrouter/free", "z-ai/glm-5.3:free", "google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free"];
+function getAIConfig() {
+  const c = Object.assign({}, AI_DEFAULTS, P._ai || {});
+  if (RETIRED_PRESETS.includes(c.model)) { c.model = AI_DEFAULTS.model; if (P._ai) { P._ai.model = AI_DEFAULTS.model; save(); } }
+  const model = c.model === "__custom__" ? (c.customModel || "").trim() : c.model;
+  return { key: (c.key || "").trim(), model: model || AI_DEFAULTS.model, rawModel: c.model, customModel: c.customModel || "" };
+}
+function openAIModal(hint) {
+  const cfg = getAIConfig();
+  $("#aiKeyInput").value = cfg.key;
+  $("#aiKeyInput").type = "password";
+  $("#aiKeyToggle").textContent = "顯示";
+  const isPreset = PRESET_MODELS.includes(cfg.rawModel);
+  $("#aiModelSelect").value = isPreset ? cfg.rawModel : "__custom__";
+  $("#aiCustomModel").value = isPreset ? cfg.customModel : (cfg.customModel || cfg.model);
+  $("#aiCustomWrap").hidden = isPreset;
+  const st = $("#aiTestStatus");
+  if (hint) { st.className = "ai-msg info"; st.textContent = hint; st.hidden = false; } else { st.hidden = true; }
+  $("#aiModal").hidden = false;
+  setTimeout(() => { if (!cfg.key) $("#aiKeyInput").focus(); }, 40);
+}
+function closeAIModal() { $("#aiModal").hidden = true; }
+$("#aiSetBtn").onclick = () => openAIModal();
+$("#aiClose").onclick = closeAIModal;
+$("#aiModal").addEventListener("click", e => { if (e.target.id === "aiModal") closeAIModal(); });
+$("#aiKeyToggle").onclick = () => {
+  const inp = $("#aiKeyInput");
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  $("#aiKeyToggle").textContent = show ? "隱藏" : "顯示";
+};
+$("#aiModelSelect").onchange = () => {
+  $("#aiCustomWrap").hidden = $("#aiModelSelect").value !== "__custom__";
+};
+$("#aiRefreshModels").onclick = async () => {
+  const btn = $("#aiRefreshModels"), sel = $("#aiModelSelect"), st = $("#aiTestStatus");
+  const curVal = sel.value;
+  btn.disabled = true; btn.textContent = "更新中…";
+  try {
+    const res = await fetch("https://openrouter.ai/api/v1/models");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const frees = (data.data || []).filter(m => m.id === "openrouter/free" || (m.id && m.id.endsWith(":free") && !m.id.startsWith("~")));
+    if (!frees.length) throw new Error("找不到可用免費模型");
+    frees.sort((a, b) => (a.id === "openrouter/free" ? -1 : b.id === "openrouter/free" ? 1 : a.id.localeCompare(b.id)));
+    PRESET_MODELS = frees.map(m => m.id);
+    sel.innerHTML = frees.map(m => `<option value="${esc(m.id)}">${esc(m.id)}${m.name ? "（" + esc(m.name) + "）" : ""}</option>`).join("") + `<option value="__custom__">自訂其他 OpenRouter 模型 ID…</option>`;
+    sel.value = PRESET_MODELS.includes(curVal) ? curVal : "openrouter/free";
+    $("#aiCustomWrap").hidden = sel.value !== "__custom__";
+    st.className = "ai-msg ok"; st.textContent = `✅ 已更新 ${frees.length} 個目前可用的 OpenRouter 免費模型！`; st.hidden = false;
+  } catch (e) {
+    st.className = "ai-msg err"; st.textContent = "⚠ 無法載入最新模型清單，請檢查網絡或直接選用 openrouter/free。"; st.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "🔄 更新最新免費模型";
+  }
+};
+function readAIForm() {
+  const key = $("#aiKeyInput").value.trim();
+  const sel = $("#aiModelSelect").value;
+  const custom = $("#aiCustomModel").value.trim();
+  if (sel === "__custom__" && !custom) { toast("請輸入自訂模型 ID"); $("#aiCustomModel").focus(); return null; }
+  return { key, model: sel, customModel: custom };
+}
+$("#aiSaveBtn").onclick = () => {
+  const form = readAIForm(); if (!form) return;
+  P._ai = form; save();
+  const st = $("#aiTestStatus");
+  st.className = "ai-msg ok";
+  st.textContent = form.key ? `✅ 已儲存設定（模型：${getAIConfig().model}）` : "已儲存模型設定（尚未填入 API Key）";
+  st.hidden = false;
+  toast("已儲存 AI 設定");
+};
+$("#aiClearBtn").onclick = () => {
+  if (!confirm("確定清除本機儲存的 OpenRouter API Key？")) return;
+  P._ai = Object.assign({}, P._ai || {}, { key: "" }); save();
+  $("#aiKeyInput").value = "";
+  const st = $("#aiTestStatus"); st.className = "ai-msg info"; st.textContent = "已清除儲存的 API Key。"; st.hidden = false;
+  toast("已清除 API Key");
+};
+$("#aiTestBtn").onclick = async () => {
+  const form = readAIForm(); if (!form) return;
+  if (!form.key) { toast("請先填入 OpenRouter API Key"); $("#aiKeyInput").focus(); return; }
+  const model = form.model === "__custom__" ? form.customModel : form.model;
+  const st = $("#aiTestStatus"), btn = $("#aiTestBtn");
+  btn.disabled = true; btn.textContent = "測試中…";
+  st.className = "ai-msg info"; st.textContent = `正在連線至 ${model}…`; st.hidden = false;
+  try {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + form.key,
+        "HTTP-Referer": window.location.href,
+        "X-Title": "HKDSE 12 Texts Sprint Platform"
+      },
+      body: JSON.stringify({ model, messages: [{ role: "user", content: "請回覆「OK」兩字。" }], max_tokens: 16 })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw { status: res.status, message: data?.error?.message || res.statusText };
+    P._ai = form; save();
+    st.className = "ai-msg ok"; st.textContent = `✅ 連線成功！模型 ${model} 可正常使用，已自動儲存設定。`;
+  } catch (err) {
+    st.className = "ai-msg err"; st.textContent = openRouterError(err);
+  } finally {
+    btn.disabled = false; btn.textContent = "🔌 測試連線";
+  }
+};
+
+function openRouterError(err) {
+  const st = err && err.status;
+  if (st === 401) return "❌ API Key 無效或已過期（401）。請檢查金鑰是否以 sk-or- 開頭並完整複製，或按「一鍵複製 AI 批改 Prompt」貼到 Gemini 網頁版批改。";
+  if (st === 429) return "⏳ 此免費模型目前請求過頻或額度暫滿（429）。建議於「AI 設定」切換另一個 :free 模型，或按「一鍵複製 AI 批改 Prompt」貼到 Gemini 網頁版批改。";
+  if (st === 402 || st === 404) return `⚠ 模型暫時不可用或需要付費額度（${st}）。請於「AI 設定」改選其他 :free 模型，或使用「一鍵複製 AI 批改 Prompt」。`;
+  if (st) return `⚠ 連線失敗（HTTP ${st}：${err.message || "未知錯誤"}）。建議更換 :free 模型或改用「一鍵複製 AI 批改 Prompt」貼到 Gemini 網頁版。`;
+  return "⚠ 網絡連線失敗，請檢查網絡狀態，或改用「一鍵複製 AI 批改 Prompt」貼到 Gemini 網頁版批改。";
+}
+
+function parseAIResult(raw, maxMarks) {
+  const text = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  let score = null;
+  const m1 = text.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*分?/);
+  if (m1) {
+    const val = Number(m1[1]);
+    if (!Number.isNaN(val)) score = Math.round(Math.min(maxMarks, Math.max(0, val)) * 2) / 2;
+  } else {
+    const m2 = text.match(/(?:預估分數|得分)[：:\s\*]*(\d+(?:\.\d+)?)\s*分/);
+    if (m2) {
+      const val = Number(m2[1]);
+      if (!Number.isNaN(val)) score = Math.round(Math.min(maxMarks, Math.max(0, val)) * 2) / 2;
+    }
+  }
+  const gm = text.match(/(上品|中品|下品)/);
+  const grade = gm ? gm[1] : null;
+  return { text, score, grade };
+}
+
+function formatAIBody(txt) {
+  let s = esc(txt);
+  s = s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  s = s.replace(/✓\s*已答中|✓/g, m => `<span class="ai-hl-ok">${m}</span>`);
+  s = s.replace(/△\s*部分答中|△/g, m => `<span class="ai-hl-mid">${m}</span>`);
+  s = s.replace(/✗\s*漏答／誤解|✗/g, m => `<span class="ai-hl-bad">${m}</span>`);
+  s = s.replace(/【([^】\n]+)】/g, '<span class="ai-hl-kw">【$1】</span>');
+  return s;
+}
+
+function aiResultHTML(ai, q) {
+  const gCls = ai.grade === "上品" ? "g-top" : ai.grade === "中品" ? "g-mid" : ai.grade === "下品" ? "g-low" : "";
+  return `<div class="ai-res">
+    <div class="ai-res-head">
+      ${ai.grade ? `<span class="ai-badge ${gCls}">${esc(ai.grade)}</span>` : ""}
+      ${ai.score != null ? `<span class="ai-badge ${gCls || "g-mid"}">${ai.score} / ${q.marks} 分</span>` : ""}
+      <span class="small muted">🤖 ${esc(ai.model || "AI")}・${esc(ai.date || "")}</span>
+      <button class="btn sm ghost" data-clear-ai="${q.no}" style="margin-left:auto">清除評語</button>
+    </div>
+    <div class="ai-res-body">${formatAIBody(ai.text)}</div>
+  </div>`;
+}
+
+function bindAIBox(id, q) {
+  const box = $("#ai-" + q.no); if (!box) return;
+  const clr = $(`[data-clear-ai="${q.no}"]`, box);
+  if (clr) clr.onclick = () => {
+    const r = qaRec(id, q.no); delete r.ai; save(); box.innerHTML = "";
+    toast("已清除本題 AI 評語");
+  };
+}
+
+async function runAIGrade(id, q, btn) {
+  const card = $("#qa-" + q.no), r = qaRec(id, q.no);
+  $$("textarea.ans", card).forEach(ta => r.ans[ta.dataset.p] = ta.value);
+  save();
+  const cfg = getAIConfig();
+  if (!cfg.key) {
+    openAIModal("請先填入並儲存 OpenRouter API Key，即可使用即時 AI 分品批改。");
+    return;
+  }
+  const empty = q.parts.every((_, i) => !(r.ans[i] || "").trim());
+  if (empty && !confirm("你尚未作答，仍要讓 AI 批改嗎？（AI 將只能提供示範答案）")) return;
+
+  const box = $("#ai-" + q.no);
+  const origText = btn.textContent;
+  btn.disabled = true; btn.textContent = "⏳ AI 閱卷員批改中…";
+  box.innerHTML = `<div class="ai-loading"><span class="spin"></span><span>AI 閱卷員（${esc(cfg.model)}）正在嚴格依 Marking Scheme 批改中，請稍候…</span></div>`;
+
+  try {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + cfg.key,
+        "HTTP-Referer": window.location.href,
+        "X-Title": "HKDSE 12 Texts Sprint Platform"
+      },
+      body: JSON.stringify({ model: cfg.model, messages: [{ role: "user", content: buildPrompt(id, q, r) }] })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw { status: res.status, message: data?.error?.message || res.statusText };
+    const content = data?.choices?.[0]?.message?.content;
+    if (!content) throw { status: 502, message: "模型未返回有效內容" };
+
+    const parsed = parseAIResult(content, q.marks);
+    r.ai = { text: parsed.text, score: parsed.score, grade: parsed.grade, model: cfg.model, date: today() };
+    if (parsed.score != null) {
+      r.score = parsed.score; r.checkedAt = r.ai.date;
+      const scInp = $("#sc-" + q.no); if (scInp) scInp.value = parsed.score;
+    }
+    save();
+    $("#qs-" + q.no).innerHTML = statusLine(r, q);
+    box.innerHTML = aiResultHTML(r.ai, q);
+    bindAIBox(id, q);
+    renderSidebar(id);
+    const s = summary(id), st = $(".summary-row");
+    if (st) st.children[1].innerHTML = `<b>${s.scored ? s.self : "—"}<small style="font-size:14px;color:var(--muted)"> / ${s.qaTotal}</small></b><span>自評總分（${s.scored}/${s.nQA} 題已自評）</span>`;
+    toast(`✅ AI 批改完成${parsed.grade ? "：" + parsed.grade : ""}${parsed.score != null ? "（" + parsed.score + "/" + q.marks + " 分）" : ""}`);
+  } catch (err) {
+    box.innerHTML = `<div class="ai-msg err">${openRouterError(err)}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = origText;
+  }
+}
+function bindMarking(id, q) {
+  const r = qaRec(id, q.no); const mk = $("#mk-" + q.no);
+  $$("[data-ck]", mk).forEach(cb => cb.onchange = () => {
+    r.checks[cb.dataset.i] = cb.checked; cb.closest(".check").classList.toggle("on", cb.checked);
+    const sum = q.points.reduce((a, pt, i) => a + (r.checks[i] ? pt.m : 0), 0); $("#sum-" + q.no).textContent = sum; save();
+  });
+  $(`[data-use="${q.no}"]`, mk).onclick = () => { $("#sc-" + q.no).value = q.points.reduce((a, pt, i) => a + (r.checks[i] ? pt.m : 0), 0); saveScore(id, q); };
+  $(`[data-save="${q.no}"]`, mk).onclick = () => saveScore(id, q);
+  $("#sc-" + q.no).addEventListener("change", () => saveScore(id, q));
+}
+function saveScore(id, q) {
+  const r = qaRec(id, q.no); const inp = $("#sc-" + q.no); let v = inp.value.trim();
+  if (v === "") { r.score = null; } else { v = Math.round(Math.min(q.marks, Math.max(0, Number(v) || 0)) * 2) / 2; inp.value = v; r.score = v; }
+  r.checkedAt = today(); save(); $("#qs-" + q.no).innerHTML = statusLine(r, q); renderSidebar(id);
+  const s = summary(id); const st = $(".summary-row"); if (st) st.children[1].innerHTML = `<b>${s.scored ? s.self : "—"}<small style="font-size:14px;color:var(--muted)"> / ${s.qaTotal}</small></b><span>自評總分（${s.scored}/${s.nQA} 題已自評）</span>`;
+  toast(r.score == null ? "已清除本題自評" : `已儲存自評：${r.score} / ${q.marks} 分`);
+}
+
+/* ---------- AI 批改 Prompt ---------- */
+function buildPrompt(id, q, r) {
+  const t = DATA[id];
+  const original = t.stanzas.map(s => `〔${s.label}〕` + s.lines.map(l => l.t).join("")).join("\n");
+  const L = [];
+  L.push(`你現在是一位極其嚴格的 HKDSE 中國語文科閱卷員，負責批改卷一甲部「指定文言經典」問答題。請嚴格依據下列評卷準則（Marking Scheme）給分，絕不寬鬆。`);
+  L.push("");
+  L.push("【批改原則】");
+  L.push("1. 只可依據下方「參考答案」、「得分點（Points）」、「文本依據（Evidence）」及「分品準則」給分；不可給同情分，亦不可因字數多、語氣好而加分。");
+  L.push("2. 必須意思準確並扣緊文本依據方可得分；望文生義、概念含糊、只抄原文而無分析、或答非所問者，該得分點不給分或只給部分分。");
+  L.push("3. 學生用字與參考答案不同但意思完全相同者可給分，但須說明理據；有疑問時從嚴處理。");
+  L.push("4. 分數以 0.5 分為最小單位，總分不得超過本題滿分。");
+  L.push("");
+  L.push(`【篇章】《${t.title}》〔${t.dynasty}〕${t.author}`);
+  L.push("【原文】");
+  L.push(original);
+  L.push("");
+  L.push(`【題目】第 ${q.no} 題：${q.title}（共 ${q.marks} 分）`);
+  if (q.intro) L.push(strip(q.intro));
+  q.parts.forEach(pt => L.push(`${pt.label ? pt.label + " " : ""}${strip(pt.q).replace(/\s*\n\s*/g, " ")}（${pt.marks} 分）`));
+  L.push("");
+  L.push("【學生作答】");
+  q.parts.forEach((pt, i) => { const a = (r.ans[i] || "").trim(); L.push(`${pt.label || "作答"}：${a ? a : "（未作答）"}`); });
+  L.push("");
+  L.push("【參考答案（滿分示範）】");
+  q.answer.forEach(a => { L.push(a.h); a.p.forEach(x => L.push(x)); });
+  L.push("");
+  L.push("【評分準則：得分點 Points × 文本依據 Evidence】");
+  q.points.forEach((pt, i) => L.push(`${i + 1}. 得分點：${pt.p}｜文本依據：${pt.e}｜配分：${pt.m} 分${pt.c ? "｜評分細則：" + pt.c : ""}`));
+  q.notes.forEach(n => L.push(n));
+  L.push("");
+  L.push("【分品準則】");
+  q.bands.forEach(b => L.push(`${b[0]}：${b[1]}`));
+  L.push("");
+  L.push("【回覆格式（必須以繁體中文、嚴格按以下四部分回覆）】");
+  L.push(`1. 預估分數與品第：明確寫出得分（格式如「3/${q.marks} 分」）及評定品第（上品／中品／下品，只可選其一）。`);
+  L.push("2. 逐項得分點核對：按上列得分點逐一列出，每項標示「✓ 已答中」、「△ 部分答中」或「✗ 漏答／誤解」，註明該項所得分數，並指出學生是否扣緊文本依據。");
+  L.push("3. 扣分原因與常見陷阱：直接指出學生答案的邏輯漏洞、遺漏重點或望文生義之處，並提醒同類題目的常見失分陷阱。");
+  L.push("4. 改進示範（升級至上品／5**）：以學生原答案為基礎，提供一段修改後的示範答案，並用【】標示補入的關鍵得分詞及文本依據。");
+  L.push("");
+  L.push("請直接開始批改，毋須重複題目。");
+  return L.join("\n");
+}
+async function copyText(txt) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); return true; } } catch (e) { }
+  try {
+    const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;width:1px;height:1px";
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+function openCopyModal(txt) { const m = $("#copyModal"); $("#copyTa").value = txt; m.hidden = false; setTimeout(() => { $("#copyTa").focus(); $("#copyTa").select(); }, 50); }
+$("#copyClose").onclick = () => $("#copyModal").hidden = true;
+$("#copyRetry").onclick = async () => { const ta = $("#copyTa"); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { } toast(ok ? "✅ 已複製" : "請手動長按／Ctrl+C 複製"); };
+$("#copyModal").addEventListener("click", e => { if (e.target.id === "copyModal") e.currentTarget.hidden = true; });
+
+/* =====================================================================
+   跨篇搜尋
+   ===================================================================== */
+let INDEX = null;
+function buildIndex() {
+  const idx = [];
+  TEXTS.forEach(m => {
+    const t = DATA[m.id];
+    if (!t || m.status !== "ready") { idx.push({ id: m.id, title: m.title, type: "篇章", label: `《${m.title}》${m.author}`, body: m.status === "pdf" ? "待匯入" : "籌備中", tab: "review", anchor: null, pending: true }); return; }
+    t.stanzas.forEach((s, si) => s.lines.forEach((l, li) => {
+      idx.push({ id: m.id, type: "原文", label: l.t, body: l.tr, tab: "review", anchor: `line-${si}-${li}` });
+      l.n.forEach(n => idx.push({ id: m.id, type: "字詞", label: `${n[0]}（${l.t}）`, body: n[1], tab: "review", anchor: `line-${si}-${li}` }));
+    }));
+    t.sections.forEach(s => idx.push({ id: m.id, type: "溫習", label: strip(s.title), body: strip(s.html), tab: "review", anchor: `sec-${s.id}` }));
+    t.mc.forEach((q, i) => idx.push({ id: m.id, type: "MC", label: `第 ${i + 1} 題：${strip(q.q)}`, body: [...(q.stems || []), ...Object.values(q.opts), q.why, ...Object.values(q.ex)].map(strip).join(" "), tab: "mc", anchor: `mc-${i}` }));
+    t.qa.forEach(q => idx.push({ id: m.id, type: "問答", label: `第 ${q.no} 題：${q.title}`, body: [strip(q.intro), ...q.parts.map(p => strip(p.q)), ...q.answer.flatMap(a => [a.h, ...a.p]), ...q.points.map(p => p.p + " " + p.e)].join(" "), tab: "qa", anchor: `qa-${q.no}` }));
+  });
+  return idx;
+}
+function hl(text, kw) { const s = esc(text); if (!kw) return s; const k = esc(kw).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); return s.replace(new RegExp(k, "g"), m => `<mark>${m}</mark>`); }
+function snippet(body, kw) { const i = body.indexOf(kw); if (i < 0) return body.slice(0, 90); const st = Math.max(0, i - 30); return (st > 0 ? "…" : "") + body.slice(st, i + kw.length + 60) + "…"; }
+function doSearch(kw) {
+  const box = $("#searchResults"); kw = kw.trim();
+  if (!INDEX) INDEX = buildIndex();
+  if (!kw) { box.innerHTML = `<div class="sr-hint">${["將息", "損", "雙關", "以動襯靜", "借酒", "尋覓", "首尾呼應", "觸景生情", "跨篇比較", "雙聲"].map(k => `<button data-kw="${k}">${k}</button>`).join("")}</div><div class="sr-empty">輸入關鍵字，搜尋全部已匯入篇章的字詞、溫習筆記、MC 及問答題</div>`; return; }
+  const res = INDEX.filter(x => x.label.includes(kw) || x.body.includes(kw) || (x.title || "").includes(kw));
+  const order = { "字詞": 0, "原文": 1, "溫習": 2, "MC": 3, "問答": 4, "篇章": 5 };
+  res.sort((a, b) => (b.label.includes(kw) - a.label.includes(kw)) || (order[a.type] - order[b.type]));
+  if (!res.length) { box.innerHTML = `<div class="sr-empty">找不到「${esc(kw)}」相關內容</div>`; return; }
+  box.innerHTML = `<div class="small muted" style="padding:6px 12px">找到 ${res.length} 項結果</div>` + res.slice(0, 80).map((x, i) => {
+    const m = TEXTS.find(t => t.id === x.id);
+    return `<button class="sr" data-r="${INDEX.indexOf(x)}"><div class="st"><span class="tag ${x.type === "字詞" ? "red" : x.type === "MC" ? "amber" : x.type === "問答" ? "green" : ""}">${x.type}</span><span>${hl(x.label.length > 60 ? x.label.slice(0, 60) + "…" : x.label, kw)}</span></div><div class="sb">《${esc(m.title)}》・${hl(snippet(x.body, kw), kw)}</div></button>`;
+  }).join("");
+}
+function openSearch(q) { const m = $("#searchModal"); m.hidden = false; const inp = $("#searchInput"); if (q != null) inp.value = q; doSearch(inp.value); setTimeout(() => inp.focus(), 30); }
+function closeSearch() { $("#searchModal").hidden = true; }
+$("#searchBtn").onclick = () => openSearch();
+document.addEventListener("click", e => { if (e.target.closest("[data-open-search]")) openSearch(); });
+$("#searchClose").onclick = closeSearch;
+$("#searchModal").addEventListener("click", e => {
+  if (e.target.id === "searchModal") return closeSearch();
+  const k = e.target.closest("[data-kw]"); if (k) { $("#searchInput").value = k.dataset.kw; doSearch(k.dataset.kw); return; }
+  const r = e.target.closest("[data-r]"); if (!r) return;
+  const x = INDEX[+r.dataset.r]; closeSearch(); closeDrawer();
+  if (x.tab === "mc") { const s = MS(x.id); if (s.mode !== "full" || s.review) mcState[x.id] = { mode: "full", ans: {}, submitted: false, review: null, idx: 0, checked: {} }; }
+  pendingAnchor = x.anchor;
+  const target = `#/t/${x.id}/${x.tab}`;
+  if (location.hash === target) route(); else location.hash = target;
+});
+let st; $("#searchInput").addEventListener("input", e => { clearTimeout(st); st = setTimeout(() => doSearch(e.target.value), 120); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeSearch(); hidePop(); closeDrawer(); $("#copyModal").hidden = true; closeAIModal(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+  if (e.key === "Enter" && !$("#searchModal").hidden && document.activeElement.id === "searchInput") { const f = $("#searchResults .sr"); if (f) f.click(); }
+});
+let pendingAnchor = null;
+function goAnchor(a) {
+  if (!a) return; const el = document.getElementById(a); if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const target = el.classList.contains("line") ? el : (el.tagName === "DETAILS" ? el : el);
+  target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash");
+}
+
+/* ===================================================================== */
+route();
+</script>
+</body>
+</html>
